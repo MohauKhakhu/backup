@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidvest International Logistics | Global Transport & Logistics Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2B6CB0; /* Refined blue */
+            --secondary: #F6AD55; /* Softer orange */
+            --accent: #38B2AC; /* Teal accent */
+            --dark: #1A202C; /* Modern dark */
+            --darker: #171923; /* Deeper dark */
+            --light: #EDF2F7; /* Softer light */
+            --text: #F7FAFC; /* Crisp white text */
+            --text-dark: #2D3748; /* Darker text */
+            --gray: #718096; /* Neutral gray */
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.8;
+            background-color: var(--darker);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(to bottom, rgba(26, 32, 44, 0.95), transparent);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(26, 32, 44, 0.98);
+            backdrop-filter: blur(12px);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 12px rgba(246, 173, 85, 0.3);
+            transition: var(--transition);
+        }
+
+        .logo-icon:hover {
+            transform: rotate(360deg);
+        }
+
+        .logo-text h1 {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--light);
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--secondary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(246, 173, 85, 0.3);
+        }
+
+        .nav-cta:hover {
+            background: #ED8936;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(246, 173, 85, 0.4);
+        }
+
+        .mobile-menu {
+            display: none;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section with Video */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            background: var(--darker);
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.7);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 32, 44, 0.85), rgba(56, 178, 172, 0.3));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            padding: 0 24px;
+            transform: translateY(20px);
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        .hero h2 {
+            font-size: 3.8rem;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 48px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 64px;
+        }
+
+        .stat-item {
+            text-align: center;
+            transform: translateY(20px);
+            animation: fadeInUp 1.2s ease-out 0.4s forwards;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            opacity: 0.85;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            box-shadow: 0 4px 16px rgba(246, 173, 85, 0.3);
+        }
+
+        .btn:hover {
+            background: #ED8936;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(246, 173, 85, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1553413079-31d5a5465c5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+            opacity: 0.08;
+            border-radius: 20px 0 0 20px;
+            z-index: -1;
+        }
+
+        .section-title {
+            margin-bottom: 64px;
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 16px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            font-size: 1.15rem;
+            margin-top: 16px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .about-text p {
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(246, 173, 85, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .about-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            position: relative;
+            transform: perspective(1000px) rotateY(-3deg);
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--darker);
+            position: relative;
+        }
+
+        .services:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1553413079-31d5a5465c5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+            opacity: 0.05;
+            z-index: -1;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 32px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 340px;
+            perspective: 1500px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .flip-card-front i {
+            font-size: 3.8rem;
+            margin-bottom: 24px;
+            color: var(--secondary);
+            text-shadow: 0 4px 12px rgba(246, 173, 85, 0.3);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            color: white;
+            transform: rotateY(180deg);
+            border: 1px solid rgba(246, 173, 85, 0.2);
+            text-align: left;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+
+        .flip-card-back h3 {
+            color: var(--secondary);
+            margin-bottom: 16px;
+            font-size: 1.6rem;
+        }
+
+        .flip-card-back p {
+            margin-bottom: 24px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .service-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .service-features li i {
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        /* Careers Section */
+        .careers {
+            background: var(--dark);
+            position: relative;
+        }
+
+        .careers-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+        }
+
+        .vacancies {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 48px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        .vacancies h3 {
+            color: white;
+            margin-bottom: 24px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        .vacancies h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+        }
+
+        .vacancy-list {
+            margin-top: 24px;
+        }
+
+        .vacancy-item {
+            padding: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .vacancy-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+        }
+
+        .vacancy-item:last-child {
+            border-bottom: none;
+        }
+
+        .vacancy-info h4 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .vacancy-info p {
+            color: var(--light);
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .vacancy-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .vacancy-meta span {
+            font-size: 0.85rem;
+            background: rgba(246, 173, 85, 0.2);
+            color: var(--secondary);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .apply-form {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 48px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        .apply-form h3 {
+            color: white;
+            margin-bottom: 24px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        .apply-form h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .file-upload {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            padding: 32px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .file-upload:hover {
+            border-color: var(--secondary);
+            background: rgba(246, 173, 85, 0.1);
+        }
+
+        .file-upload i {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            color: var(--secondary);
+        }
+
+        /* Track & Trace Section */
+        .track-trace {
+            background: var(--darker);
+            position: relative;
+        }
+
+        .track-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .track-form {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 48px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        .track-form h3 {
+            color: white;
+            margin-bottom: 16px;
+            font-size: 2rem;
+        }
+
+        .track-form p {
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .track-input-group {
+            display: flex;
+            margin-bottom: 24px;
+        }
+
+        .track-input {
+            flex: 1;
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .track-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .track-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 32px;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .track-btn:hover {
+            background: #ED8936;
+        }
+
+        .track-result {
+            margin-top: 32px;
+            background: rgba(56, 178, 172, 0.1);
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            display: none;
+        }
+
+        .tracking-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .tracking-info p {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .tracking-info strong {
+            color: var(--secondary);
+        }
+
+        .track-visual {
+            position: relative;
+            height: 420px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .track-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .track-visual:hover img {
+            transform: scale(1.05);
+        }
+
+        .track-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 32, 44, 0.7), rgba(56, 178, 172, 0.4));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .track-overlay h3 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .track-overlay p {
+            opacity: 0.9;
+        }
+
+        /* News Section */
+        .news {
+            background: var(--dark);
+            position: relative;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 32px;
+        }
+
+        .news-card {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+            border-color: rgba(246, 173, 85, 0.3);
+        }
+
+        .news-image {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.08);
+        }
+
+        .news-date {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--secondary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(246, 173, 85, 0.3);
+        }
+
+        .news-content {
+            padding: 28px;
+        }
+
+        .news-content h3 {
+            margin-bottom: 16px;
+            color: white;
+            font-size: 1.4rem;
+            line-height: 1.5;
+        }
+
+        .news-content p {
+            margin-bottom: 24px;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .news-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .author-name {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--darker);
+            position: relative;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .contact-info h3 {
+            color: white;
+            margin-bottom: 16px;
+            font-size: 2rem;
+        }
+
+        .contact-info > p {
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(246, 173, 85, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .contact-details p {
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(246, 173, 85, 0.3);
+        }
+
+        .map-container {
+            height: 520px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 96px 0 32px;
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 48px;
+            margin-bottom: 64px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 24px;
+            position: relative;
+            padding-bottom: 12px;
+            color: white;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 48px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-column p {
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 16px;
+        }
+
+        .footer-column ul li a {
+            color: #E2E8F0;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            transform: translateX(4px);
+        }
+
+        .footer-column ul li a i {
+            font-size: 0.85rem;
+            color: var(--secondary);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .newsletter-form button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: #ED8936;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.95rem;
+            color: #A0AEC0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(32px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero h2 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-content, .careers-container, .track-container, .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+
+            .about-image {
+                transform: none;
+            }
+
+            .track-visual {
+                height: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 80px 0;
+                gap: 24px;
+                justify-content: center;
+                align-items: center;
+                z-index: 999;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+
+            nav ul li a {
+                font-size: 1.2rem;
+                padding: 12px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+                z-index: 1000;
+            }
+
+            .hero h2 {
+                font-size: 2.4rem;
+            }
+
+            .hero p {
+                font-size: 1.15rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+
+            .stat-number {
+                font-size: 2.2rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tracking-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 12px 28px;
+            }
+
+            .section-padding {
+                padding: 80px 0;
+            }
+
+            .vacancies, .apply-form, .track-form {
+                padding: 32px;
+            }
+
+            .flip-card {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Bidvest Logistics</h1>
+                        <p>International Transport & Supply Chain</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#track">Track & Trace</a></li>
+                        <li><a href="#news">Latest News</a></li>
+                        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+                    </ul>
+                    <div class="mobile-menu" id="mobile-menu">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Video -->
+    <section class="hero" id="home">
+        <video autoplay muted loop class="video-bg">
+            <source src="Logistics Intro Video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Global Logistics Solutions</h2>
+            <p>With over a century of expertise, we deliver innovative transport and logistics solutions across 120 countries worldwide.</p>
+            <div class="btn-group">
+                <a href="#services" class="btn">Our Services</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">250+</span>
+                    <span class="stat-label">Global Offices</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">120</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about section-padding" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Established in 1910, Bidvest International Logistics has grown to become a leading global transport and logistics provider.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Trusted Global Logistics Partner</h3>
+                    <p>With a network spanning 250 offices across 120 countries, we leverage our century-long expertise in supply chain optimization to deliver tailored solutions for enterprise clients, SMEs, and supply chain professionals worldwide.</p>
+                    <p>Our commitment to innovation, reliability, and building lasting partnerships has positioned us as a leader in the global logistics industry.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Global Network</h4>
+                                <p>250+ offices across 120 countries</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Industry Leader</h4>
+                                <p>100+ years of logistics expertise</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Secure & Reliable</h4>
+                                <p>Your cargo in safe hands worldwide</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>24/7 Support</h4>
+                                <p>Round-the-clock customer service</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Bidvest Global Operations">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive logistics solutions tailored to meet your specific business requirements</p>
+            </div>
+            <div class="services-grid">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-ship"></i>
+                            <h3>Ocean Freight</h3>
+                            <p>Global sea transport solutions</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Ocean Freight</h3>
+                            <p>Comprehensive sea freight solutions including FCL, LCL, and specialized cargo handling with global coverage.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Full Container Load (FCL)</li>
+                                <li><i class="fas fa-check"></i> Less than Container Load (LCL)</li>
+                                <li><i class="fas fa-check"></i> Reefer & Dangerous Goods</li>
+                                <li><i class="fas fa-check"></i> Project Cargo & Heavy Lift</li>
+                            </ul>
+                            <a href="#contact" class="btn">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-plane"></i>
+                            <h3>Air Freight</h3>
+                            <p>Express global air cargo</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Air Freight</h3>
+                            <p>Express air cargo services with time-definite delivery options for urgent and high-value shipments.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Next Flight Out Services</li>
+                                <li><i class="fas fa-check"></i> Charter Services</li>
+                                <li><i class="fas fa-check"></i> Temperature Controlled</li>
+                                <li><i class="fas fa-check"></i> Door-to-Door Delivery</li>
+                            </ul>
+                            <a href="#contact" class="btn">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-truck"></i>
+                            <h3>Road Transport</h3>
+                            <p>Efficient land freight</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Road Transport</h3>
+                            <p>Efficient road freight services with extensive network coverage and specialized equipment for various cargo types.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Full Truckload (FTL)</li>
+                                <li><i class="fas fa-check"></i> Less than Truckload (LTL)</li>
+                                <li><i class="fas fa-check"></i> Cross-Border Transport</li>
+                                <li><i class="fas fa-check"></i> Specialized Equipment</li>
+                            </ul>
+                            <a href="#contact" class="btn">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-warehouse"></i>
+                            <h3>Warehousing</h3>
+                            <p>Strategic storage solutions</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Warehousing</h3>
+                            <p>Strategic storage solutions with advanced inventory management and distribution capabilities.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Bonded Warehouses</li>
+                                <li><i class="fas fa-check"></i> Temperature Controlled</li>
+                                <li><i class="fas fa-check"></i> Inventory Management</li>
+                                <li><i class="fas fa-check"></i> Pick & Pack Services</li>
+                            </ul>
+                            <a href="#contact" class="btn">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-boxes"></i>
+                            <h3>Supply Chain</h3>
+                            <p>End-to-end solutions</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Supply Chain</h3>
+                            <p>End-to-end supply chain optimization with customized solutions for diverse industry requirements.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Logistics Consulting</li>
+                                <li><i class="fas fa-check"></i> Inventory Optimization</li>
+                                <li><i class="fas fa-check"></i> Vendor Management</li>
+                                <li><i class="fas fa-check"></i> Performance Analytics</li>
+                            </ul>
+                            <a href="#contact" class="btn">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-passport"></i>
+                            <h3>Customs Clearance</h3>
+                            <p>Expert brokerage services</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Customs Clearance</h3>
+                            <p>Expert customs brokerage services ensuring compliance and smooth cross-border transactions.</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Import & Export Documentation</li>
+                                <li><i class="fas fa-check"></i> Duty & Tax Optimization</li>
+                                <li><i class="fas fa-check"></i> Regulatory Compliance</li>
+                                <li><i class="fas fa-check"></i> Trade Advisory Services</li>
+                            </ul>
+                            <a href="#contact" class="btn">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section class="careers section-padding" id="careers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Careers</h2>
+                <p>Join our global team of logistics professionals and build a rewarding career with industry leaders</p>
+            </div>
+            <div class="careers-container">
+                <div class="vacancies">
+                    <h3>Current Vacancies</h3>
+                    <div class="vacancy-list">
+                        <div class="vacancy-item">
+                            <div class="vacancy-info">
+                                <h4>Logistics Coordinator</h4>
+                                <p>Coordinate and monitor supply chain operations</p>
+                                <div class="vacancy-meta">
+                                    <span>Johannesburg</span>
+                                    <span>Full-time</span>
+                                </div>
+                            </div>
+                            <a href="#apply" class="btn">Apply Now</a>
+                        </div>
+                        <div class="vacancy-item">
+                            <div class="vacancy-info">
+                                <h4>Supply Chain Analyst</h4>
+                                <p>Analyze and optimize supply chain performance</p>
+                                <div class="vacancy-meta">
+                                    <span>Cape Town</span>
+                                    <span>Full-time</span>
+                                </div>
+                            </div>
+                            <a href="#apply" class="btn">Apply Now</a>
+                        </div>
+                        <div class="vacancy-item">
+                            <div class="vacancy-info">
+                                <h4>Customs Broker</h4>
+                                <p>Manage customs clearance processes</p>
+                                <div class="vacancy-meta">
+                                    <span>Durban</span>
+                                    <span>Full-time</span>
+                                </div>
+                            </div>
+                            <a href="#apply" class="btn">Apply Now</a>
+                        </div>
+                        <div class="vacancy-item">
+                            <div class="vacancy-info">
+                                <h4>Operations Manager</h4>
+                                <p>Oversee regional logistics operations</p>
+                                <div class="vacancy-meta">
+                                    <span>Lagos</span>
+                                    <span>Full-time</span>
+                                </div>
+                            </div>
+                            <a href="#apply" class="btn">Apply Now</a>
+                        </div>
+                        <div class="vacancy-item">
+                            <div class="vacancy-info">
+                                <h4>Business Development Executive</h4>
+                                <p>Drive growth in key market segments</p>
+                                <div class="vacancy-meta">
+                                    <span>Nairobi</span>
+                                    <span>Full-time</span>
+                                </div>
+                            </div>
+                            <a href="#apply" class="btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="apply-form" id="apply">
+                    <h3>Apply Now</h3>
+                    <div id="career-form">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Position Applied For</label>
+                            <select id="position" class="form-control" required>
+                                <option value="">Select a position</option>
+                                <option value="Logistics Coordinator">Logistics Coordinator</option>
+                                <option value="Supply Chain Analyst">Supply Chain Analyst</option>
+                                <option value="Customs Broker">Customs Broker</option>
+                                <option value="Operations Manager">Operations Manager</option>
+                                <option value="Business Development Executive">Business Development Executive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cv">Upload CV</label>
+                            <div class="file-upload" id="cv-upload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload your CV (PDF, DOC, DOCX)</p>
+                                <input type="file" id="cv" accept=".pdf,.doc,.docx" style="display: none;">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Track & Trace Section -->
+    <section class="track-trace section-padding" id="track">
+        <div class="container">
+            <div class="section-title">
+                <h2>Track & Trace</h2>
+                <p>Real-time visibility of your shipments across our global network</p>
+            </div>
+            <div class="track-container">
+                <div class="track-form">
+                    <h3>Track Your Shipment</h3>
+                    <p>Enter your tracking number to get real-time updates on your shipment status and estimated delivery times.</p>
+                    <div class="track-input-group">
+                        <input type="text" id="tracking-number" class="track-input" placeholder="Enter your tracking number">
+                        <button id="track-btn" class="track-btn">Track</button>
+                    </div>
+                    <div class="track-result" id="track-result">
+                        <h4>Shipment Status</h4>
+                        <div class="tracking-info">
+                            <div>
+                                <p><strong>Tracking Number:</strong> <span id="result-number">TRK123456789</span></p>
+                                <p><strong>Status:</strong> <span id="result-status">In Transit</span></p>
+                                <p><strong>Origin:</strong> <span id="result-origin">Johannesburg, South Africa</span></p>
+                                <p><strong>Current Location:</strong> <span id="result-current">Lagos Port, Nigeria</span></p>
+                            </div>
+                            <div>
+                                <p><strong>Destination:</strong> <span id="result-destination">Lagos, Nigeria</span></p>
+                                <p><strong>Estimated Delivery:</strong> <span id="result-delivery">October 15, 2025</span></p>
+                                <p><strong>Last Update:</strong> <span id="result-update">October 10, 2025 - 14:30</span></p>
+                                <p><strong>Carrier:</strong> <span id="result-carrier">Bidvest Logistics</span></p>
+                            </div>
+                        </div>
+                        <div class="tracking-progress">
+                            <h5>Tracking History</h5>
+                            <ul>
+                                <li>October 10, 2025 - 14:30: Shipment departed from Johannesburg warehouse</li>
+                                <li>October 8, 2025 - 09:15: Shipment processed at Johannesburg facility</li>
+                                <li>October 7, 2025 - 16:45: Shipment received at origin warehouse</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="track-visual">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=1169&q=80" alt="Global Tracking Network">
+                    <div class="track-overlay">
+                        <h3>Global Tracking Network</h3>
+                        <p>Our advanced tracking system provides real-time visibility of your shipments across all transport modes and geographic regions.</p>
+                        <a href="#contact" class="btn" style="margin-top: 24px;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section class="news section-padding" id="news">
+        <div class="container">
+            <div class="section-title">
+                <h2>Latest News</h2>
+                <p>Stay updated with the latest developments in global logistics and our company initiatives</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Sustainable Logistics">
+                        <div class="news-date">September 15, 2025</div>
+                    </div>
+                    <div class="news-content">
+                        <h3>Bidvest Announces New Sustainable Logistics Initiatives</h3>
+                        <p>Company commits to reducing carbon footprint by 30% across all operations by 2030 through innovative green technologies and sustainable practices.</p>
+                        <div class="news-meta">
+                            <div class="news-author">
+                                <div class="author-avatar">JD</div>
+                                <div class="author-name">John Doe</div>
+                            </div>
+                            <a href="#" class="btn">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1553413079-31d5a5465c5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="African Expansion">
+                        <div class="news-date">August 28, 2025</div>
+                    </div>
+                    <div class="news-content">
+                        <h3>Expansion into West African Markets</h3>
+                        <p>Bidvest opens new offices in Ghana and Ivory Coast to strengthen its presence in the growing West African logistics market and enhance regional connectivity.</p>
+                        <div class="news-meta">
+                            <div class="news-author">
+                                <div class="author-avatar">AS</div>
+                                <div class="author-name">Anna Smith</div>
+                            </div>
+                            <a href="#" class="btn">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Digital Transformation">
+                        <div class="news-date">July 12, 2025</div>
+                    </div>
+                    <div class="news-content">
+                        <h3>Digital Transformation in Supply Chain Management</h3>
+                        <p>Implementation of AI-powered tracking systems enhances real-time visibility and predictive analytics for clients, revolutionizing supply chain management.</p>
+                        <div class="news-meta">
+                            <div class="news-author">
+                                <div class="author-avatar">MJ</div>
+                                <div class="author-name">Michael Johnson</div>
+                            </div>
+                            <a href="#" class="btn">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="contact section-padding" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our global team for customized logistics solutions and support</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Reach out to our global team for customized logistics solutions and support. We're here to help optimize your supply chain.</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Headquarters</h4>
+                            <p>123 Logistics Way, Johannesburg, South Africa</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+27 11 570 6100</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>info@bidvestil.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                            <p>Saturday: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Follow Us</h4>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.189232325858!2d28.044215315029313!3d-26.193983983443434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e950c1b6c2d85e1%3A0x33e91f887109c4f5!2sJohannesburg%2C%20South%20Africa!5e0!3m2!1sen!2sus!4v1629996543210!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Bidvest International Logistics</h3>
+                    <p>With over a century of expertise, we deliver innovative transport and logistics solutions worldwide through our network of 250 offices across 120 countries.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Subscribe to our newsletter" required>
+                        <button type="submit">Subscribe</button>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#careers"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                        <li><a href="#track"><i class="fas fa-chevron-right"></i> Track & Trace</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ocean Freight</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Air Freight</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Road Transport</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Warehousing</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Supply Chain</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Logistics Way, Johannesburg</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +27 11 570 6100</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@bidvestil.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Bidvest International Logistics. All Rights Reserved. | Designed for Global Logistics Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+            mobileMenu.innerHTML = navMenu.classList.contains('show') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            header.classList.toggle('scrolled', window.scrollY > 100);
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    navMenu.classList.remove('show');
+                    mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+
+        // Track & Trace Functionality
+        document.getElementById('track-btn').addEventListener('click', function() {
+            const trackingNumber = document.getElementById('tracking-number').value;
+            if (!trackingNumber.trim()) {
+                alert('Please enter a valid tracking number');
+                return;
+            }
+            const trackResult = document.getElementById('track-result');
+            trackResult.style.display = 'block';
+            trackResult.style.animation = 'fadeInUp 0.8s ease-out';
+            const trackBtn = this;
+            trackBtn.textContent = 'Tracking...';
+            trackBtn.disabled = true;
+            setTimeout(() => {
+                trackBtn.textContent = 'Track';
+                trackBtn.disabled = false;
+                document.getElementById('result-number').textContent = trackingNumber;
+            }, 1500);
+        });
+
+        // CV Upload Functionality
+        const cvUpload = document.getElementById('cv-upload');
+        const cvInput = document.getElementById('cv');
+        cvUpload.addEventListener('click', () => cvInput.click());
+        cvInput.addEventListener('change', function() {
+            const fileName = this.files[0] ? this.files[0].name : 'No file selected';
+            cvUpload.innerHTML = `
+                <i class="fas fa-file-alt"></i>
+                <p>${fileName}</p>
+            `;
+        });
+
+        // Career Form Submission
+        document.getElementById('career-form').addEventListener('click', function(e) {
+            if (e.target.type === 'submit') {
+                e.preventDefault();
+                const form = document.getElementById('career-form');
+                const fullName = document.getElementById('full-name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const position = document.getElementById('position').value;
+                if (!fullName || !email || !phone || !position) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                if (!/\S+@\S+\.\S+/.test(email)) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+                alert('Thank you for your application! We will review your submission and contact you if there is a match with our current openings.');
+                form.querySelectorAll('input, select').forEach(input => input.value = '');
+                cvUpload.innerHTML = `
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click to upload your CV (PDF, DOC, DOCX)</p>
+                `;
+            }
+        });
+
+        // Newsletter Form Submission
+        document.querySelector('.newsletter-form button').addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = document.querySelector('.newsletter-form input').value;
+            if (!email || !/\S+@\S+\.\S+/.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            alert('Thank you for subscribing to our newsletter!');
+            document.querySelector('.newsletter-form input').value = '';
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.about-image img, .track-visual img').forEach(img => {
+                img.style.transform = `translateY(${scrolled * 0.2}px) scale(1.08)`;
+            });
+        });
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.flip-card, .news-card, .about-image, .track-form, .vacancies, .apply-form, .contact-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

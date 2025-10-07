@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Qualification System</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .page {
+            display: none;
+            padding: 2rem 0;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dashboard-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .tender-list {
+            margin-top: 1.5rem;
+        }
+        
+        .tender-item {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: box-shadow 0.3s;
+        }
+        
+        .tender-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tender-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tender-desc {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tender-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .certificate {
+            background-color: white;
+            border: 20px solid gold;
+            padding: 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        
+        .certificate h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .certificate-content {
+            margin: 2rem 0;
+        }
+        
+        .criteria-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .criteria-met {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .criteria-not-met {
+            color: var(--danger);
+            font-weight: bold;
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+        
+        .user-type-selector {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        
+        .user-type {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        
+        .user-type:first-child {
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .user-type:last-child {
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .user-type.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .certificate, .certificate * {
+                visibility: visible;
+            }
+            .certificate {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">TenderQualify</div>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li id="nav-dashboard" style="display: none;"><a href="#" onclick="showDashboard()">Dashboard</a></li>
+                    <li id="nav-login" style="display: none;"><a href="#" onclick="showPage('login')">Login</a></li>
+                    <li id="nav-logout" style="display: none;"><a href="#" onclick="logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="card">
+                <h1>Welcome to TenderQualify</h1>
+                <p>Streamline your tender management process. Advertise tenders and check eligibility with ease.</p>
+                <div style="margin-top: 2rem;">
+                    <button class="btn" onclick="showPage('login')">Get Started</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h3>For Advertisers</h3>
+                    <p>Create and manage tender requirements, track applications, and find qualified bidders.</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>For Bidders</h3>
+                    <p>Check your eligibility for tenders, submit your details, and receive qualification certificates.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login/Register Page -->
+        <div id="login" class="page">
+            <div class="login-container">
+                <div class="card">
+                    <h2 style="text-align: center; margin-bottom: 1.5rem;">Login / Register</h2>
+                    
+                    <div class="user-type-selector">
+                        <div class="user-type active" id="bidder-type" onclick="selectUserType('bidder')">Bidder</div>
+                        <div class="user-type" id="advertiser-type" onclick="selectUserType('advertiser')">Advertiser</div>
+                    </div>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <button type="button" class="btn" style="width: 100%;" onclick="login()">Login</button>
+                        <p style="text-align: center; margin-top: 1rem;">or</p>
+                        <button type="button" class="btn btn-success" style="width: 100%;" onclick="register()">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advertiser Dashboard -->
+        <div id="advertiser-dashboard" class="page">
+            <h2>Advertiser Dashboard</h2>
+            <button class="btn" onclick="showPage('create-tender')">Create New Tender</button>
+            
+            <div class="tender-list" id="advertiser-tender-list">
+                <!-- Tenders will be populated here -->
+            </div>
+        </div>
+
+        <!-- Bidder Dashboard -->
+        <div id="bidder-dashboard" class="page">
+            <h2>Bidder Dashboard</h2>
+            <p>Browse available tenders and check your eligibility.</p>
+            
+            <div class="tender-list" id="bidder-tender-list">
+                <!-- Tenders will be populated here -->
+            </div>
+        </div>
+
+        <!-- Create Tender Page -->
+        <div id="create-tender" class="page">
+            <h2>Create New Tender</h2>
+            
+            <div class="card">
+                <form id="tender-form">
+                    <div class="form-group">
+                        <label for="tender-title">Title</label>
+                        <input type="text" id="tender-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tender-description">Description</label>
+                        <textarea id="tender-description" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="tender-deadline">Submission Deadline</label>
+                        <input type="date" id="tender-deadline" required>
+                    </div>
+                    
+                    <h3 style="margin: 1.5rem 0 1rem;">Requirements</h3>
+                    <div id="requirements-container">
+                        <div class="requirement-item">
+                            <div class="form-group">
+                                <label>Requirement Name</label>
+                                <input type="text" class="req-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Minimum Value</label>
+                                <input type="number" class="req-value" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="req-desc" rows="2"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-danger" onclick="removeRequirement(this)">Remove</button>
+                            <hr style="margin: 1rem 0;">
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-warning" onclick="addRequirement()">Add Another Requirement</button>
+                    
+                    <div style="margin-top: 2rem;">
+                        <button type="button" class="btn" onclick="saveTender()">Save Tender</button>
+                        <button type="button" class="btn btn-danger" onclick="showDashboard()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Check Eligibility Page -->
+        <div id="check-eligibility" class="page">
+            <h2>Check Eligibility</h2>
+            
+            <div class="card">
+                <h3 id="tender-check-title"></h3>
+                <p id="tender-check-desc"></p>
+                <p><strong>Deadline:</strong> <span id="tender-check-deadline"></span></p>
+                
+                <h3 style="margin: 1.5rem 0 1rem;">Provide Your Details</h3>
+                
+                <form id="eligibility-form">
+                    <div id="bidder-inputs-container">
+                        <!-- Inputs will be generated here based on requirements -->
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <button type="button" class="btn" onclick="checkEligibility()">Check Eligibility</button>
+                        <button type="button" class="btn btn-danger" onclick="showPage('bidder-dashboard')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Certificate Page -->
+        <div id="certificate" class="page">
+            <div class="certificate">
+                <h2>CERTIFICATE OF QUALIFICATION</h2>
+                <p>This is to certify that</p>
+                <h3 id="certificate-bidder-name"></h3>
+                <p>has met the requirements for the tender</p>
+                <h3 id="certificate-tender-title"></h3>
+                
+                <div class="certificate-content">
+                    <p>Issued on: <span id="certificate-date"></span></p>
+                    <p>Reference ID: <span id="certificate-id"></span></p>
+                </div>
+                
+                <div id="criteria-results">
+                    <!-- Criteria results will be populated here -->
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <button class="btn" onclick="window.print()">Print Certificate</button>
+                    <button class="btn btn-danger" onclick="showPage('bidder-dashboard')">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TenderQualify System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data storage
+        let users = JSON.parse(localStorage.getItem('tender_users')) || [];
+        let tenders = JSON.parse(localStorage.getItem('tender_tenders')) || [];
+        let currentUser = null;
+        let currentUserType = null;
+        let currentTender = null;
+
+        // Initialize the application
+        function init() {
+            checkAuth();
+            showPage('home');
+            updateTenderLists();
+        }
+
+        // Check if user is authenticated
+        function checkAuth() {
+            const userData = JSON.parse(localStorage.getItem('current_user'));
+            if (userData) {
+                currentUser = userData.user;
+                currentUserType = userData.type;
+                document.getElementById('nav-dashboard').style.display = 'block';
+                document.getElementById('nav-logout').style.display = 'block';
+                document.getElementById('nav-login').style.display = 'none';
+            } else {
+                document.getElementById('nav-dashboard').style.display = 'none';
+                document.getElementById('nav-logout').style.display = 'none';
+                document.getElementById('nav-login').style.display = 'block';
+            }
+        }
+
+        // Show specific page
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Select user type (bidder/advertiser)
+        function selectUserType(type) {
+            document.getElementById('bidder-type').classList.toggle('active', type === 'bidder');
+            document.getElementById('advertiser-type').classList.toggle('active', type === 'advertiser');
+        }
+
+        // Login function
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const type = document.getElementById('bidder-type').classList.contains('active') ? 'bidder' : 'advertiser';
+            
+            const user = users.find(u => u.email === email && u.password === password && u.type === type);
+            
+            if (user) {
+                currentUser = user;
+                currentUserType = type;
+                localStorage.setItem('current_user', JSON.stringify({user: user, type: type}));
+                checkAuth();
+                showDashboard();
+            } else {
+                alert('Invalid credentials or user type mismatch');
+            }
+        }
+
+        // Register function
+        function register() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const type = document.getElementById('bidder-type').classList.contains('active') ? 'bidder' : 'advertiser';
+            
+            if (users.some(u => u.email === email)) {
+                alert('User already exists with this email');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now().toString(),
+                email: email,
+                password: password,
+                type: type,
+                name: email.split('@')[0] // Simple name generation
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('tender_users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            currentUserType = type;
+            localStorage.setItem('current_user', JSON.stringify({user: newUser, type: type}));
+            checkAuth();
+            showDashboard();
+            
+            alert('Registration successful!');
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            currentUserType = null;
+            localStorage.removeItem('current_user');
+            checkAuth();
+            showPage('home');
+        }
+
+        // Show appropriate dashboard based on user type
+        function showDashboard() {
+            if (!currentUser) {
+                showPage('login');
+                return;
+            }
+            
+            if (currentUserType === 'advertiser') {
+                showPage('advertiser-dashboard');
+                updateAdvertiserTenders();
+            } else {
+                showPage('bidder-dashboard');
+                updateBidderTenders();
+            }
+        }
+
+        // Update tender lists for both dashboards
+        function updateTenderLists() {
+            updateAdvertiserTenders();
+            updateBidderTenders();
+        }
+
+        // Update advertiser's tender list
+        function updateAdvertiserTenders() {
+            const container = document.getElementById('advertiser-tender-list');
+            if (!container) return;
+            
+            const userTenders = tenders.filter(t => t.creatorId === currentUser.id);
+            
+            if (userTenders.length === 0) {
+                container.innerHTML = '<p>You haven\'t created any tenders yet.</p>';
+                return;
+            }
+            
+            container.innerHTML = userTenders.map(tender => `
+                <div class="tender-item">
+                    <div class="tender-title">${tender.title}</div>
+                    <div class="tender-desc">${tender.description}</div>
+                    <div class="tender-meta">
+                        <span>Deadline: ${new Date(tender.deadline).toLocaleDateString()}</span>
+                        <span>Requirements: ${tender.requirements.length}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update bidder's tender list
+        function updateBidderTenders() {
+            const container = document.getElementById('bidder-tender-list');
+            if (!container) return;
+            
+            if (tenders.length === 0) {
+                container.innerHTML = '<p>No tenders available at the moment.</p>';
+                return;
+            }
+            
+            container.innerHTML = tenders.map(tender => `
+                <div class="tender-item" onclick="openEligibilityCheck('${tender.id}')">
+                    <div class="tender-title">${tender.title}</div>
+                    <div class="tender-desc">${tender.description}</div>
+                    <div class="tender-meta">
+                        <span>Deadline: ${new Date(tender.deadline).toLocaleDateString()}</span>
+                        <span>Requirements: ${tender.requirements.length}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add requirement field in tender form
+        function addRequirement() {
+            const container = document.getElementById('requirements-container');
+            const newRequirement = document.createElement('div');
+            newRequirement.className = 'requirement-item';
+            newRequirement.innerHTML = `
+                <div class="form-group">
+                    <label>Requirement Name</label>
+                    <input type="text" class="req-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Minimum Value</label>
+                    <input type="number" class="req-value" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="req-desc" rows="2"></textarea>
+                </div>
+                <button type="button" class="btn btn-danger" onclick="removeRequirement(this)">Remove</button>
+                <hr style="margin: 1rem 0;">
+            `;
+            container.appendChild(newRequirement);
+        }
+
+        // Remove requirement field
+        function removeRequirement(button) {
+            if (document.querySelectorAll('.requirement-item').length > 1) {
+                button.closest('.requirement-item').remove();
+            } else {
+                alert('You must have at least one requirement');
+            }
+        }
+
+        // Save tender
+        function saveTender() {
+            const title = document.getElementById('tender-title').value;
+            const description = document.getElementById('tender-description').value;
+            const deadline = document.getElementById('tender-deadline').value;
+            
+            const requirements = [];
+            document.querySelectorAll('.requirement-item').forEach(item => {
+                requirements.push({
+                    name: item.querySelector('.req-name').value,
+                    value: parseFloat(item.querySelector('.req-value').value),
+                    description: item.querySelector('.req-desc').value
+                });
+            });
+            
+            const newTender = {
+                id: Date.now().toString(),
+                title: title,
+                description: description,
+                deadline: deadline,
+                requirements: requirements,
+                creatorId: currentUser.id,
+                creatorName: currentUser.name
+            };
+            
+            tenders.push(newTender);
+            localStorage.setItem('tender_tenders', JSON.stringify(tenders));
+            
+            alert('Tender created successfully!');
+            showDashboard();
+        }
+
+        // Open eligibility check for a tender
+        function openEligibilityCheck(tenderId) {
+            if (!currentUser || currentUserType !== 'bidder') {
+                showPage('login');
+                return;
+            }
+            
+            currentTender = tenders.find(t => t.id === tenderId);
+            if (!currentTender) return;
+            
+            document.getElementById('tender-check-title').textContent = currentTender.title;
+            document.getElementById('tender-check-desc').textContent = currentTender.description;
+            document.getElementById('tender-check-deadline').textContent = new Date(currentTender.deadline).toLocaleDateString();
+            
+            const inputsContainer = document.getElementById('bidder-inputs-container');
+            inputsContainer.innerHTML = '';
+            
+            currentTender.requirements.forEach((req, index) => {
+                const inputGroup = document.createElement('div');
+                inputGroup.className = 'form-group';
+                inputGroup.innerHTML = `
+                    <label for="req-${index}">${req.name} (Minimum: ${req.value})</label>
+                    <input type="number" id="req-${index}" required>
+                    <small>${req.description}</small>
+                `;
+                inputsContainer.appendChild(inputGroup);
+            });
+            
+            showPage('check-eligibility');
+        }
+
+        // Check eligibility
+        function checkEligibility() {
+            if (!currentTender) return;
+            
+            const results = [];
+            let allMet = true;
+            
+            currentTender.requirements.forEach((req, index) => {
+                const value = parseFloat(document.getElementById(`req-${index}`).value);
+                const met = value >= req.value;
+                if (!met) allMet = false;
+                
+                results.push({
+                    name: req.name,
+                    required: req.value,
+                    provided: value,
+                    met: met
+                });
+            });
+            
+            // Generate certificate
+            document.getElementById('certificate-bidder-name').textContent = currentUser.name;
+            document.getElementById('certificate-tender-title').textContent = currentTender.title;
+            document.getElementById('certificate-date').textContent = new Date().toLocaleDateString();
+            document.getElementById('certificate-id').textContent = `TQ-${Date.now()}`;
+            
+            const criteriaContainer = document.getElementById('criteria-results');
+            criteriaContainer.innerHTML = '<h3>Eligibility Criteria:</h3>';
+            
+            results.forEach(result => {
+                const criteriaItem = document.createElement('div');
+                criteriaItem.className = 'criteria-item';
+                criteriaItem.innerHTML = `
+                    <div>${result.name}</div>
+                    <div>Required: ${result.required}, Provided: ${result.provided}</div>
+                    <div class="${result.met ? 'criteria-met' : 'criteria-not-met'}">${result.met ? 'MET' : 'NOT MET'}</div>
+                `;
+                criteriaContainer.appendChild(criteriaItem);
+            });
+            
+            const overallResult = document.createElement('div');
+            overallResult.style.marginTop = '1rem';
+            overallResult.style.fontWeight = 'bold';
+            overallResult.style.fontSize = '1.2rem';
+            overallResult.style.color = allMet ? 'var(--success)' : 'var(--danger)';
+            overallResult.textContent = allMet ? 
+                'OVERALL RESULT: QUALIFIED FOR THIS TENDER' : 
+                'OVERALL RESULT: DOES NOT MEET ALL REQUIREMENTS';
+                
+            criteriaContainer.appendChild(overallResult);
+            
+            showPage('certificate');
+        }
+
+        // Initialize the application
+        window.onload = init;
+    </script>
+</body>
+</html>
