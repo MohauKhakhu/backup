@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Academic & Career Guidance Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; }
+        .screen { display: none; padding: 20px; }
+        .active { display: block; }
+        .navbar { background-color: #007bff; }
+        .lang-selector { position: absolute; top: 10px; right: 10px; }
+        /* Simulate mobile view on desktop */
+        .mobile-frame { max-width: 400px; margin: 0 auto; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .screen { min-height: 600px; }
+    </style>
+</head>
+<body>
+
+<div class="mobile-frame">
+    <!-- Language Selector (Global) -->
+    <select id="language-selector" class="lang-selector form-select form-select-sm" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="zu">Zulu</option>
+        <option value="af">Afrikaans</option>
+        <option value="nso">Sepedi</option>
+    </select>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen text-center active">
+        <img src="https://via.placeholder.com/200x200?text=App+Logo" alt="App Logo" class="mt-5">
+        <h3 class="mt-3" data-lang-en="AI-Powered Guidance" data-lang-zu="Ukuqondisa Okunamandla kwe-AI" data-lang-af="AI-Aangedrewe Begeleiding" data-lang-nso="Taelo ya AI e Matlafatšitšwego">AI-Powered Guidance</h3>
+        <div class="spinner-border mt-4" role="status"></div>
+        <p class="mt-2" data-lang-en="Loading..." data-lang-zu="Iyalayisha..." data-lang-af="Laai..." data-lang-nso="E a loutiša...">Loading...</p>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Login" data-lang-zu="Ngena ngemvume" data-lang-af="Meld aan" data-lang-nso="Tsena">Login</h4>
+        <form>
+            <div class="mb-3">
+                <label for="email" class="form-label" data-lang-en="Email" data-lang-zu="I-imeyili" data-lang-af="E-pos" data-lang-nso="Emeile">Email</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label" data-lang-en="Password" data-lang-zu="Iphasiwedi" data-lang-af="Wagwoord" data-lang-nso="Pasiwete">Password</label>
+                <input type="password" class="form-control" id="password" required>
+            </div>
+            <button type="button" class="btn btn-primary w-100" onclick="login()">Login</button>
+            <p class="text-center mt-3"><a href="#" onclick="showScreen('register-screen')" data-lang-en="Register" data-lang-zu="Bhalisa" data-lang-af="Registreer" data-lang-nso="Ngwadiša">Register</a> | <a href="#" data-lang-en="Forgot Password?" data-lang-zu="Ukhohlwe iphasiwedi?" data-lang-af="Wagwoord vergeet?" data-lang-nso="O lebetše pasiwete?">Forgot Password?</a></p>
+        </form>
+    </div>
+
+    <!-- Registration Screen -->
+    <div id="register-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Register" data-lang-zu="Bhalisa" data-lang-af="Registreer" data-lang-nso="Ngwadiša">Register</h4>
+        <form>
+            <div class="mb-3">
+                <label for="reg-email" class="form-label" data-lang-en="Email" data-lang-zu="I-imeyili" data-lang-af="E-pos" data-lang-nso="Emeile">Email</label>
+                <input type="email" class="form-control" id="reg-email" required>
+            </div>
+            <div class="mb-3">
+                <label for="reg-password" class="form-label" data-lang-en="Password" data-lang-zu="Iphasiwedi" data-lang-af="Wagwoord" data-lang-nso="Pasiwete">Password</label>
+                <input type="password" class="form-control" id="reg-password" required>
+            </div>
+            <div class="mb-3">
+                <label for="full-name" class="form-label" data-lang-en="Full Name" data-lang-zu="Igama Eliphelele" data-lang-af="Volle Naam" data-lang-nso="Leina la Kakaretšo">Full Name</label>
+                <input type="text" class="form-control" id="full-name" required>
+            </div>
+            <div class="mb-3">
+                <label for="grade" class="form-label" data-lang-en="Grade" data-lang-zu="Ibanga" data-lang-af="Graad" data-lang-nso="Kereiti">Grade</label>
+                <select class="form-select" id="grade">
+                    <option>11</option>
+                    <option>12</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="school" class="form-label" data-lang-en="School Name" data-lang-zu="Igama Lesikole" data-lang-af="Skoolnaam" data-lang-nso="Leina la Sekolo">School Name</label>
+                <input type="text" class="form-control" id="school" required>
+            </div>
+            <button type="button" class="btn btn-primary w-100" onclick="register()">Register</button>
+            <p class="text-center mt-3"><a href="#" onclick="showScreen('login-screen')" data-lang-en="Back to Login" data-lang-zu="Buyela ekungeneni" data-lang-af="Terug na Aanmelding" data-lang-nso="Boela go Tsena">Back to Login</a></p>
+        </form>
+    </div>
+
+    <!-- Marks Input Screen -->
+    <div id="marks-input-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Input Marks" data-lang-zu="Faka Amamaki" data-lang-af="Voer Punte In" data-lang-nso="Tsenya Dipalo">Input Marks</h4>
+        <form>
+            <div id="subjects-container">
+                <!-- Dynamic subjects will be added here -->
+            </div>
+            <button type="button" class="btn btn-secondary w-100 mb-3" onclick="addSubject()">Add Subject</button>
+            <button type="button" class="btn btn-primary w-100" onclick="submitMarks()">Submit Marks</button>
+        </form>
+    </div>
+
+    <!-- Recommendations Screen -->
+    <div id="recommendations-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Program Recommendations" data-lang-zu="Izincomo Zohlelo" data-lang-af="Program Aanbevelings" data-lang-nso="Dikgakollo tša Lenaneo">Program Recommendations</h4>
+        <div id="rec-list" class="list-group">
+            <!-- Mock recommendations -->
+        </div>
+        <button type="button" class="btn btn-primary w-100 mt-3" onclick="showScreen('career-insights-screen')" data-lang-en="View Career Insights" data-lang-zu="Buka Imininingwane Yomsebenzi" data-lang-af="Bekyk Loopbaaninsigte" data-lang-nso="Lebelela Dintlha tša Mošomo">View Career Insights</button>
+    </div>
+
+    <!-- Career Insights Screen -->
+    <div id="career-insights-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Career Insights" data-lang-zu="Imininingwane Yomsebenzi" data-lang-af="Loopbaaninsigte" data-lang-nso="Dintlha tša Mošomo">Career Insights</h4>
+        <ul class="nav nav-tabs" id="careerTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="demand-tab" data-bs-toggle="tab" data-bs-target="#demand" type="button" role="tab">Job Demand</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="salary-tab" data-bs-toggle="tab" data-bs-target="#salary" type="button" role="tab">Salary Trends</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="growth-tab" data-bs-toggle="tab" data-bs-target="#growth" type="button" role="tab">Growth Prospects</button>
+            </li>
+        </ul>
+        <div class="tab-content mt-3">
+            <div class="tab-pane fade show active" id="demand" role="tabpanel">Mock job demand data: High demand in IT sector.</div>
+            <div class="tab-pane fade" id="salary" role="tabpanel">Mock salary: R500,000 average.</div>
+            <div class="tab-pane fade" id="growth" role="tabpanel">Mock growth: 10% annual.</div>
+        </div>
+        <button type="button" class="btn btn-secondary w-100 mt-3" onclick="showScreen('recommendations-screen')" data-lang-en="Back" data-lang-zu="Emuva" data-lang-af="Terug" data-lang-nso="Morago">Back</button>
+    </div>
+
+    <!-- Application Submission Screen -->
+    <div id="application-submission-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Submit Application" data-lang-zu="Thumela Isicelo" data-lang-af="Dien Aansoek In" data-lang-nso="Roma Kopelo">Submit Application</h4>
+        <form>
+            <div class="mb-3">
+                <label for="program" class="form-label" data-lang-en="Program" data-lang-zu="Uhlelo" data-lang-af="Program" data-lang-nso="Lenaneo">Program</label>
+                <select class="form-select" id="program">
+                    <option>Computer Science</option>
+                    <option>Engineering</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="motivation" class="form-label" data-lang-en="Motivation Statement" data-lang-zu="Isitatimende Sokukhuthaza" data-lang-af="Motiveringsverklaring" data-lang-nso="Polelo ya Kgothatšo">Motivation Statement</label>
+                <textarea class="form-control" id="motivation" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="documents" class="form-label" data-lang-en="Upload Documents" data-lang-zu="Layisha Amadokhumenti" data-lang-af="Laai Dokumente Op" data-lang-nso="Loutiša Ditokomane">Upload Documents</label>
+                <input type="file" class="form-control" id="documents">
+            </div>
+            <button type="button" class="btn btn-primary w-100" onclick="submitApplication()">Submit</button>
+        </form>
+    </div>
+
+    <!-- Home Dashboard Screen -->
+    <div id="home-dashboard-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Home Dashboard" data-lang-zu="Ideshibhodi Yasekhaya" data-lang-af="Tuis Kontrolebord" data-lang-nso="Desheboteng ya Gae">Home Dashboard</h4>
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 data-lang-en="Recommendations" data-lang-zu="Izincomo" data-lang-af="Aanbevelings" data-lang-nso="Dikgakollo">Recommendations</h5>
+                <p>3 new programs</p>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 data-lang-en="Applications" data-lang-zu="Izicelo" data-lang-af="Aansoeke" data-lang-nso="Dikopelo">Applications</h5>
+                <p>1 pending</p>
+            </div>
+        </div>
+        <nav class="navbar fixed-bottom navbar-expand navbar-dark bg-primary">
+            <div class="container-fluid justify-content-around">
+                <a class="nav-link text-white" href="#" onclick="showScreen('marks-input-screen')"><i class="fas fa-pencil-alt"></i> Marks</a>
+                <a class="nav-link text-white" href="#" onclick="showScreen('recommendations-screen')"><i class="fas fa-list"></i> Recs</a>
+                <a class="nav-link text-white" href="#" onclick="showScreen('settings-screen')"><i class="fas fa-cog"></i> Settings</a>
+                <a class="nav-link text-white" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Counselor Dashboard Screen -->
+    <div id="counselor-dashboard-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Counselor Dashboard" data-lang-zu="Ideshibhodi Yomeluleki" data-lang-af="Berader Kontrolebord" data-lang-nso="Desheboteng ya Moeletši">Counselor Dashboard</h4>
+        <input type="text" class="form-control mb-3" placeholder="Search learners..." id="learner-search">
+        <div class="list-group" id="learners-list">
+            <!-- Mock learners -->
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Screen (Simplified for Web) -->
+    <div id="admin-dashboard-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Admin Dashboard" data-lang-zu="Ideshibhodi Yomlawuli" data-lang-af="Admin Kontrolebord" data-lang-nso="Desheboteng ya Molaodi">Admin Dashboard</h4>
+        <form>
+            <div class="mb-3">
+                <label for="update-program" class="form-label" data-lang-en="Update Program Requirements" data-lang-zu="Buyekeza Izidingo Zohlelo" data-lang-af="Dateer Programvereistes Op" data-lang-nso="Ntšhafatša Ditokelo tša Lenaneo">Update Program Requirements</label>
+                <textarea class="form-control" id="update-program" rows="3"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary w-100">Update</button>
+        </form>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen">
+        <h4 class="text-center mb-4" data-lang-en="Settings" data-lang-zu="Izilungiselelo" data-lang-af="Instellings" data-lang-nso="Dipeakanyo">Settings</h4>
+        <div class="list-group">
+            <a href="#" class="list-group-item list-group-item-action" data-lang-en="Notification Preferences" data-lang-zu="Izinketho Zokwazisa" data-lang-af="Kennisgewing Voorkeure" data-lang-nso="Dikgetho tša Tsebišo">Notification Preferences</a>
+            <a href="#" class="list-group-item list-group-item-action" data-lang-en="Account Management" data-lang-zu="Ukuphathwa Kwe-akhawunti" data-lang-af="Rekeningbestuur" data-lang-nso="Taolo ya Akhaonte">Account Management</a>
+            <a href="#" class="list-group-item list-group-item-action" data-lang-en="High Contrast Mode" data-lang-zu="Imodi Yokuphikisana Okuphezulu" data-lang-af="Hoë Kontras Modus" data-lang-nso="Mokgwa wa Kgahlanong e Phahameng">High Contrast Mode</a>
+        </div>
+        <button type="button" class="btn btn-secondary w-100 mt-3" onclick="showScreen('home-dashboard-screen')" data-lang-en="Back" data-lang-zu="Emuva" data-lang-af="Terug" data-lang-nso="Morago">Back</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Mock user role (student, counselor, admin)
+    let userRole = 'student'; // Change to 'counselor' or 'admin' for testing
+
+    // Show screen function
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    // Simulate splash to login
+    setTimeout(() => showScreen('login-screen'), 2000);
+
+    // Login function (mock)
+    function login() {
+        // Mock authentication
+        if (userRole === 'student') showScreen('home-dashboard-screen');
+        else if (userRole === 'counselor') showScreen('counselor-dashboard-screen');
+        else if (userRole === 'admin') showScreen('admin-dashboard-screen');
+    }
+
+    // Register function (mock)
+    function register() {
+        alert('Registered successfully!');
+        showScreen('marks-input-screen');
+    }
+
+    // Add subject field
+    function addSubject() {
+        const container = document.getElementById('subjects-container');
+        const div = document.createElement('div');
+        div.className = 'mb-3';
+        div.innerHTML = `
+            <label class="form-label">Subject</label>
+            <select class="form-select mb-2">
+                <option>Math</option>
+                <option>English</option>
+                <option>Science</option>
+            </select>
+            <label class="form-label">Mark (%)</label>
+            <input type="number" class="form-control" min="0" max="100">
+        `;
+        container.appendChild(div);
+    }
+
+    // Submit marks (mock AI recommendation)
+    function submitMarks() {
+        // Mock TensorFlow Lite inference
+        const recList = document.getElementById('rec-list');
+        recList.innerHTML = `
+            <a href="#" class="list-group-item list-group-item-action" onclick="showScreen('application-submission-screen')">Computer Science - TUT (80% match)</a>
+            <a href="#" class="list-group-item list-group-item-action" onclick="showScreen('application-submission-screen')">Engineering - UJ (70% match)</a>
+        `;
+        showScreen('recommendations-screen');
+    }
+
+    // Submit application (mock)
+    function submitApplication() {
+        alert('Application submitted!');
+        showScreen('home-dashboard-screen');
+    }
+
+    // Logout
+    function logout() {
+        showScreen('login-screen');
+    }
+
+    // Mock learners for counselor
+    const learnersList = document.getElementById('learners-list');
+    learnersList.innerHTML = `
+        <a href="#" class="list-group-item list-group-item-action">Learner 1 - View Report</a>
+        <a href="#" class="list-group-item list-group-item-action">Learner 2 - View Report</a>
+    `;
+
+    // Language change (mock translations using data attributes)
+    function changeLanguage() {
+        const lang = document.getElementById('language-selector').value;
+        document.querySelectorAll('[data-lang-en]').forEach(el => {
+            el.textContent = el.getAttribute(`data-lang-${lang}`) || el.getAttribute('data-lang-en');
+        });
+    }
+
+    // Initial language set
+    changeLanguage();
+</script>
+</body>
+</html>

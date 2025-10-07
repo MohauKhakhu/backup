@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student & Job Seeker Portal - Academic & Career Guidance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase App and Firestore SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #b21f1f;
+            --accent: #fdbb2d;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            margin-left: 10px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: var(--accent);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-bell i {
+            font-size: 20px;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 700px;
+        }
+
+        .sidebar {
+            background-color: var(--light);
+            padding: 20px 0;
+            border-right: 1px solid #ddd;
+        }
+
+        .user-profile {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 15px;
+        }
+
+        .user-profile h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .user-profile p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: var(--primary);
+        }
+
+        .welcome-banner {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        .welcome-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .stat-card i {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .stat-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-title {
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            margin-right: 10px;
+        }
+
+        .task-text {
+            flex: 1;
+        }
+
+        .task-date {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        .upcoming-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .upcoming-item:last-child {
+            border-bottom: none;
+        }
+
+        .upcoming-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .upcoming-details {
+            flex: 1;
+        }
+
+        .upcoming-details h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .upcoming-details p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-name {
+            font-weight: 500;
+        }
+
+        .skill-level {
+            color: var(--gray);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-image {
+            height: 160px;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 40px;
+        }
+
+        .resource-content {
+            padding: 20px;
+        }
+
+        .resource-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .resource-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .filters {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .filter-group select, .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background-color: var(--light);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+
+        .status-approved {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .status-rejected {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .view-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .apply-btn {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .save-btn {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .pagination button.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            width: 500px;
+            max-width: 90%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            background-color: var(--primary);
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .loading-spinner {
+            border: 4px solid var(--light-gray);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: var(--success);
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.error {
+            background-color: var(--danger);
+        }
+
+        @media (max-width: 1024px) {
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .welcome-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap logo-icon"></i>
+                <h1>Student & Job Seeker Portal</h1>
+            </div>
+            <div class="user-info">
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+                <div class="user-avatar">MK</div>
+                <div>
+                    <div id="user-name">Mohau Khakhu</div>
+                    <div style="font-size: 14px;" id="user-role">Grade 12 Student</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="user-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="sidebar-user-name">Mohau Khakhu</h3>
+                    <p id="sidebar-user-role">Grade 12 Student</p>
+                    <p>APS Score: <strong id="user-aps">38</strong></p>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#" data-section="academic"><i class="fas fa-book"></i> Academic Profile</a></li>
+                    <li><a href="#" data-section="programs"><i class="fas fa-graduation-cap"></i> Program Matches</a></li>
+                    <li><a href="#" data-section="careers"><i class="fas fa-briefcase"></i> Career Paths</a></li>
+                    <li><a href="#" data-section="jobs"><i class="fas fa-search"></i> Job Search</a></li>
+                    <li><a href="#" data-section="skills"><i class="fas fa-chart-line"></i> Skills Assessment</a></li>
+                    <li><a href="#" data-section="resources"><i class="fas fa-book-open"></i> Learning Resources</a></li>
+                    <li><a href="#" data-section="mentorship"><i class="fas fa-hands-helping"></i> Mentorship</a></li>
+                    <li><a href="#" data-section="applications"><i class="fas fa-file-alt"></i> My Applications</a></li>
+                    <li><a href="#" data-section="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+            
+            <div class="content">
+                <!-- Login/Register Section -->
+                <div class="content-section active" id="login">
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h2>AI-Powered Academic & Career Guidance Platform</h2>
+                            <p>Personalized recommendations for your academic and career journey</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="max-width: 500px; margin: 0 auto;">
+                        <div class="card-header">
+                            <div class="card-title">Login to Your Account</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="Your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="Your password">
+                        </div>
+                        <button class="btn btn-primary" id="login-button" style="width: 100%;">Login</button>
+                        <p style="text-align: center; margin-top: 15px;">
+                            Don't have an account? <a href="#" id="show-register">Register here</a>
+                        </p>
+                    </div>
+                    
+                    <div class="card" id="register-form" style="max-width: 500px; margin: 20px auto; display: none;">
+                        <div class="card-header">
+                            <div class="card-title">Create New Account</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" placeholder="Your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" placeholder="Create a password">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-role">I am a</label>
+                            <select id="register-role">
+                                <option value="student">Student</option>
+                                <option value="counselor">Counselor</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="register-button" style="width: 100%;">Register</button>
+                        <p style="text-align: center; margin-top: 15px;">
+                            Already have an account? <a href="#" id="show-login">Login here</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Section -->
+                <div class="content-section" id="dashboard">
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h2 id="welcome-user">Welcome back, Mohau!</h2>
+                            <p id="welcome-message">You have 3 pending tasks and 2 new program recommendations.</p>
+                        </div>
+                        <div class="welcome-actions">
+                            <button class="btn btn-primary" id="complete-profile-btn">Complete Profile</button>
+                            <button class="btn btn-secondary" id="view-recommendations-btn">View Recommendations</button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3 id="programs-count">12</h3>
+                            <p>Program Matches</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-briefcase"></i>
+                            <h3 id="careers-count">8</h3>
+                            <p>Career Options</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h3 id="applications-count">5</h3>
+                            <p>Applications Submitted</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-tasks"></i>
+                            <h3 id="profile-completion">75%</h3>
+                            <p>Profile Completion</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">Recommended Programs</div>
+                                    <a href="#" class="view-all" id="view-all-programs">View All</a>
+                                </div>
+                                <div class="loading" id="programs-loading">
+                                    <div class="loading-spinner"></div>
+                                </div>
+                                <table class="data-table" id="programs-table" style="display: none;">
+                                    <thead>
+                                        <tr>
+                                            <th>Program</th>
+                                            <th>University</th>
+                                            <th>Match Score</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="programs-list">
+                                        <!-- Programs will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">Upcoming Deadlines</div>
+                                    <a href="#" class="view-all">View Calendar</a>
+                                </div>
+                                <div id="deadlines-list">
+                                    <div class="upcoming-item">
+                                        <div class="upcoming-icon">
+                                            <i class="fas fa-university"></i>
+                                        </div>
+                                        <div class="upcoming-details">
+                                            <h4>University of Johannesburg Application</h4>
+                                            <p>Due: September 30, 2023</p>
+                                        </div>
+                                    </div>
+                                    <div class="upcoming-item">
+                                        <div class="upcoming-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <div class="upcoming-details">
+                                            <h4>Submit Scholarship Form</h4>
+                                            <p>Due: October 5, 2023</p>
+                                        </div>
+                                    </div>
+                                    <div class="upcoming-item">
+                                        <div class="upcoming-icon">
+                                            <i class="fas fa-briefcase"></i>
+                                        </div>
+                                        <div class="upcoming-details">
+                                            <h4>Career Fair - Johannesburg</h4>
+                                            <p>October 15-16, 2023</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">To-Do List</div>
+                                </div>
+                                <ul class="task-list" id="todo-list">
+                                    <li class="task-item">
+                                        <input type="checkbox" class="task-checkbox">
+                                        <div class="task-text">Complete skills assessment</div>
+                                        <div class="task-date">Today</div>
+                                    </li>
+                                    <li class="task-item">
+                                        <input type="checkbox" class="task-checkbox">
+                                        <div class="task-text">Upload latest report card</div>
+                                        <div class="task-date">Tomorrow</div>
+                                    </li>
+                                    <li class="task-item">
+                                        <input type="checkbox" class="task-checkbox" checked>
+                                        <div class="task-text" style="text-decoration: line-through;">Apply to UJ Computer Science</div>
+                                        <div class="task-date">Completed</div>
+                                    </li>
+                                    <li class="task-item">
+                                        <input type="checkbox" class="task-checkbox">
+                                        <div class="task-text">Research internship opportunities</div>
+                                        <div class="task-date">Sep 30</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">Skill Development</div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <span class="skill-name">Programming</span>
+                                        <span class="skill-level">65%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <span class="skill-name">Data Analysis</span>
+                                        <span class="skill-level">45%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 45%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-header">
+                                        <span class="skill-name">Communication</span>
+                                        <span class="skill-level">80%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 80%;"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Improve Skills</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Academic Profile Section -->
+                <div class="content-section" id="academic">
+                    <div class="dashboard-header">
+                        <h2 class="section-title">Academic Profile</h2>
+                        <div>
+                            <button class="btn btn-primary" id="save-marks-btn">Save Marks</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Enter Your Academic Marks</div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="form-group">
+                                <label for="subject-math">Mathematics</label>
+                                <input type="number" id="subject-math" min="0" max="100" placeholder="Enter your Mathematics mark (%)">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject-physics">Physical Science</label>
+                                <input type="number" id="subject-physics" min="0" max="100" placeholder="Enter your Physical Science mark (%)">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject-english">English</label>
+                                <input type="number" id="subject-english" min="0" max="100" placeholder="Enter your English mark (%)">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject-life">Life Orientation</label>
+                                <input type="number" id="subject-life" min="0" max="100" placeholder="Enter your Life Orientation mark (%)">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject-add1">Additional Subject 1</label>
+                                <select id="subject-add1">
+                                    <option value="">Select a subject</option>
+                                    <option value="it">Information Technology</option>
+                                    <option value="accounting">Accounting</option>
+                                    <option value="biology">Biology</option>
+                                    <option value="geography">Geography</option>
+                                </select>
+                                <input type="number" id="subject-add1-mark" min="0" max="100" placeholder="Enter mark (%)" style="margin-top: 5px;">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject-add2">Additional Subject 2</label>
+                                <select id="subject-add2">
+                                    <option value="">Select a subject</option>
+                                    <option value="it">Information Technology</option>
+                                    <option value="accounting">Accounting</option>
+                                    <option value="biology">Biology</option>
+                                    <option value="geography">Geography</option>
+                                </select>
+                                <input type="number" id="subject-add2-mark" min="0" max="100" placeholder="Enter mark (%)" style="margin-top: 5px;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Academic Performance Summary</div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="stats-cards">
+                                <div class="stat-card">
+                                    <i class="fas fa-calculator"></i>
+                                    <h3 id="aps-score">38</h3>
+                                    <p>APS Score</p>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-chart-line"></i>
+                                    <h3 id="average-mark">82%</h3>
+                                    <p>Average Mark</p>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-medal"></i>
+                                    <h3 id="strongest-subject">Math</h3>
+                                    <p>Strongest Subject</p>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <h3 id="improvement-area">Physics</h3>
+                                    <p>Needs Improvement</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Programs Section -->
+                <div class="content-section" id="programs">
+                    <div class="dashboard-header">
+                        <h2 class="section-title">Program Recommendations</h2>
+                        <div>
+                            <button class="btn btn-primary" id="refresh-matches-btn">Refresh Matches</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="program-field">Field of Study</label>
+                            <select id="program-field">
+                                <option value="">All Fields</option>
+                                <option value="cs">Computer Science</option>
+                                <option value="eng">Engineering</option>
+                                <option value="bus">Business</option>
+                                <option value="health">Health Sciences</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="program-location">Location</label>
+                            <select id="program-location">
+                                <option value="">All Locations</option>
+                                <option value="gauteng">Gauteng</option>
+                                <option value="western-cape">Western Cape</option>
+                                <option value="kzn">KwaZulu-Natal</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="program-score">Min. Match Score</label>
+                            <select id="program-score">
+                                <option value="70">70%+</option>
+                                <option value="80">80%+</option>
+                                <option value="90">90%+</option>
+                            </select>
+                        </div>
+                        <div class="filter-group" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="apply-filters-btn">Apply Filters</button>
+                        </div>
+                    </div>
+                    
+                    <div class="loading" id="programs-filter-loading">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <div class="resource-grid" id="programs-results">
+                        <!-- Program cards will be populated here -->
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>Next</button>
+                    </div>
+                </div>
+                
+                <!-- Careers Section -->
+                <div class="content-section" id="careers">
+                    <div class="dashboard-header">
+                        <h2 class="section-title">Career Paths</h2>
+                        <div>
+                            <button class="btn btn-primary" id="refresh-careers-btn">Refresh Recommendations</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="career-field">Career Field</label>
+                            <select id="career-field">
+                                <option value="">All Fields</option>
+                                <option value="tech">Technology</option>
+                                <option value="health">Healthcare</option>
+                                <option value="finance">Finance</option>
+                                <option value="education">Education</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="career-salary">Min. Salary (ZAR)</label>
+                            <select id="career-salary">
+                                <option value="20000">R20,000+</option>
+                                <option value="30000">R30,000+</option>
+                                <option value="40000">R40,000+</option>
+                                <option value="50000">R50,000+</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="career-growth">Growth Potential</label>
+                            <select id="career-growth">
+                                <option value="">Any</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="filter-group" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="apply-career-filters-btn">Apply Filters</button>
+                        </div>
+                    </div>
+                    
+                    <div class="loading" id="careers-loading">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <div class="resource-grid" id="careers-results">
+                        <!-- Career cards will be populated here -->
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>Next</button>
+                    </div>
+                </div>
+                
+                <!-- Jobs Section -->
+                <div class="content-section" id="jobs">
+                    <div class="dashboard-header">
+                        <h2 class="section-title">Job Search</h2>
+                        <div>
+                            <button class="btn btn-primary" id="create-job-alert-btn">Create Job Alert</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="job-title">Job Title</label>
+                            <input type="text" id="job-title" placeholder="e.g. Software Developer">
+                        </div>
+                        <div class="filter-group">
+                            <label for="job-location">Location</label>
+                            <select id="job-location">
+                                <option value="">All Locations</option>
+                                <option value="johannesburg">Johannesburg</option>
+                                <option value="pretoria">Pretoria</option>
+                                <option value="cape-town">Cape Town</option>
+                                <option value="durban">Durban</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="job-type">Job Type</label>
+                            <select id="job-type">
+                                <option value="">All Types</option>
+                                <option value="full-time">Full-time</option>
+                                <option value="part-time">Part-time</option>
+                                <option value="internship">Internship</option>
+                                <option value="remote">Remote</option>
+                            </select>
+                        </div>
+                        <div class="filter-group" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="search-jobs-btn">Search Jobs</button>
+                        </div>
+                    </div>
+                    
+                    <div class="loading" id="jobs-loading">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <div class="resource-grid" id="jobs-results">
+                        <!-- Job cards will be populated here -->
+                    </div>
+                    
+                    <div class="pagination">
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>Next</button>
+                    </div>
+                </div>
+                
+                <!-- Skills Assessment Section -->
+                <div class="content-section" id="skills">
+                    <h2 class="section-title">Skills Assessment & Development</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Technical Skills</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Programming (Python, Java)</span>
+                                <span class="skill-level">65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Web Development</span>
+                                <span class="skill-level">55%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 55%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Database Management</span>
+                                <span class="skill-level">45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Data Analysis</span>
+                                <span class="skill-level">50%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Soft Skills</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Communication</span>
+                                <span class="skill-level">80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Teamwork</span>
+                                <span class="skill-level">75%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Problem Solving</span>
+                                <span class="skill-level">70%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Time Management</span>
+                                <span class="skill-level">65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Recommended Learning Path</div>
+                        </div>
+                        <div class="upcoming-item">
+                            <div class="upcoming-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="upcoming-details">
+                                <h4>Python Programming Fundamentals</h4>
+                                <p>Estimated time: 20 hours | Difficulty: Beginner</p>
+                            </div>
+                            <button class="action-btn view-btn">Start</button>
+                        </div>
+                        <div class="upcoming-item">
+                            <div class="upcoming-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="upcoming-details">
+                                <h4>SQL for Data Analysis</h4>
+                                <p>Estimated time: 15 hours | Difficulty: Intermediate</p>
+                            </div>
+                            <button class="action-btn view-btn">Start</button>
+                        </div>
+                        <div class="upcoming-item">
+                            <div class="upcoming-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="upcoming-details">
+                                <h4>Data Visualization with Python</h4>
+                                <p>Estimated time: 18 hours | Difficulty: Intermediate</p>
+                            </div>
+                            <button class="action-btn view-btn">Start</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mentorship Section -->
+                <div class="content-section" id="mentorship">
+                    <h2 class="section-title">Mentorship Program</h2>
+                    
+                    <div class="welcome-banner" style="background: linear-gradient(to right, #fdbb2d, #b21f1f);">
+                        <div class="welcome-text">
+                            <h2>Connect with Industry Professionals</h2>
+                            <p>Get guidance from experienced mentors in your field of interest.</p>
+                        </div>
+                        <div class="welcome-actions">
+                            <button class="btn btn-primary" id="find-mentor-btn">Find a Mentor</button>
+                            <button class="btn btn-secondary" id="become-mentor-btn">Become a Mentor</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Recommended Mentors</div>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <div class="loading" id="mentors-loading">
+                            <div class="loading-spinner"></div>
+                        </div>
+                        <div class="resource-grid" id="mentors-results">
+                            <!-- Mentor cards will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Your Mentorship Requests</div>
+                        </div>
+                        <div class="loading" id="mentorship-requests-loading">
+                            <div class="loading-spinner"></div>
+                        </div>
+                        <table class="data-table" id="mentorship-requests-table" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>Mentor</th>
+                                    <th>Field</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mentorship-requests-list">
+                                <!-- Mentorship requests will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Applications Section -->
+                <div class="content-section" id="applications">
+                    <div class="dashboard-header">
+                        <h2 class="section-title">My Applications</h2>
+                        <div>
+                            <button class="btn btn-primary" id="new-application-btn">New Application</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="application-status">Status</label>
+                            <select id="application-status">
+                                <option value="">All Statuses</option>
+                                <option value="submitted">Submitted</option>
+                                <option value="under-review">Under Review</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="application-type">Type</label>
+                            <select id="application-type">
+                                <option value="">All Types</option>
+                                <option value="program">Program</option>
+                                <option value="job">Job</option>
+                                <option value="scholarship">Scholarship</option>
+                            </select>
+                        </div>
+                        <div class="filter-group" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="filter-applications-btn">Filter Applications</button>
+                        </div>
+                    </div>
+                    
+                    <div class="loading" id="applications-loading">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    <table class="data-table" id="applications-table" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Application</th>
+                                <th>Institution/Company</th>
+                                <th>Date Applied</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applications-list">
+                            <!-- Applications will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Settings Section -->
+                <div class="content-section" id="settings">
+                    <h2 class="section-title">Settings</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Account Settings</div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="form-group">
+                                <label for="settings-name">Full Name</label>
+                                <input type="text" id="settings-name" value="Mohau Khakhu">
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-email">Email Address</label>
+                                <input type="email" id="settings-email" value="217594944@tut4life.ac.za" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-phone">Phone Number</label>
+                                <input type="tel" id="settings-phone" placeholder="Enter your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-language">Preferred Language</label>
+                                <select id="settings-language">
+                                    <option value="english">English</option>
+                                    <option value="zulu">Zulu</option>
+                                    <option value="afrikaans">Afrikaans</option>
+                                    <option value="sepedi">Sepedi</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="save-settings-btn">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Notification Preferences</div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Email Notifications
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Program Recommendations
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Application Updates
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Career Opportunities
+                                </label>
+                            </div>
+                            <button class="btn btn-primary" id="save-notification-btn">Save Preferences</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Privacy & Security</div>
+                        </div>
+                        <div style="padding: 20px;">
+                            <div class="form-group">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm New Password</label>
+                                <input type="password" id="confirm-password" placeholder="Confirm new password">
+                            </div>
+                            <button class="btn btn-primary" id="change-password-btn">Change Password</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Modal -->
+        <div class="modal" id="application-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="application-modal-title">Apply to Program</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label for="application-fullname">Full Name</label>
+                    <input type="text" id="application-fullname" value="Mohau Khakhu">
+                </div>
+                <div class="form-group">
+                    <label for="application-id">ID Number</label>
+                    <input type="text" id="application-id" placeholder="Enter your ID number">
+                </div>
+                <div class="form-group">
+                    <label for="application-address">Address</label>
+                    <textarea id="application-address" placeholder="Enter your full address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="application-motivation">Motivation Letter</label>
+                    <textarea id="application-motivation" placeholder="Why are you interested in this program?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="application-documents">Upload Documents</label>
+                    <input type="file" id="application-documents" multiple>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancel-application-btn">Cancel</button>
+                    <button class="btn btn-primary" id="submit-application-btn">Submit Application</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast"></div>
+
+        <footer>
+            <p>© 2025 AI-Powered Academic & Career Guidance Platform | Student Portal | TUT Faculty of ICT</p>
+        </footer>
+    </div>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDUo5b3p_5VpJ3t3v8kG3X2Z7X8Z7X8Z7X",
+            authDomain: "academic-career-guidance.firebaseapp.com",
+            projectId: "academic-career-guidance",
+            storageBucket: "academic-career-guidance.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abc123def456"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // Current user data
+        let currentUser = null;
+        let userData = null;
+
+        // Sample data for demonstration
+        const samplePrograms = [
+            {
+                id: 1,
+                name: "Computer Science",
+                university: "University of Johannesburg",
+                APSRequirement: 28,
+                matchScore: 95,
+                field: "cs",
+                location: "gauteng",
+                description: "Bachelor of Science in Computer Science focuses on software development, algorithms, and computer systems."
+            },
+            {
+                id: 2,
+                name: "Information Technology",
+                university: "Tshwane University of Technology",
+                APSRequirement: 26,
+                matchScore: 88,
+                field: "cs",
+                location: "gauteng",
+                description: "Bachelor of Information Technology covers networking, database management, and web development."
+            },
+            {
+                id: 3,
+                name: "Data Science",
+                university: "University of Cape Town",
+                APSRequirement: 36,
+                matchScore: 82,
+                field: "cs",
+                location: "western-cape",
+                description: "Bachelor of Science in Data Science focuses on statistics, machine learning, and data analysis."
+            },
+            {
+                id: 4,
+                name: "Electrical Engineering",
+                university: "University of Pretoria",
+                APSRequirement: 32,
+                matchScore: 78,
+                field: "eng",
+                location: "gauteng",
+                description: "Bachelor of Engineering in Electrical Engineering covers electronics, power systems, and control systems."
+            }
+        ];
+
+        const sampleCareers = [
+            {
+                id: 1,
+                title: "Software Developer",
+                field: "tech",
+                salary: 35000,
+                growth: "high",
+                description: "Design, develop, and test software applications for various platforms.",
+                matchScore: 92
+            },
+            {
+                id: 2,
+                title: "Data Analyst",
+                field: "tech",
+                salary: 28000,
+                growth: "high",
+                description: "Interpret complex data sets to help organizations make informed decisions.",
+                matchScore: 85
+            },
+            {
+                id: 3,
+                title: "IT Support Specialist",
+                field: "tech",
+                salary: 24000,
+                growth: "medium",
+                description: "Provide technical assistance to computer users and resolve network issues.",
+                matchScore: 78
+            },
+            {
+                id: 4,
+                title: "Cybersecurity Analyst",
+                field: "tech",
+                salary: 42000,
+                growth: "high",
+                description: "Protect computer systems and networks from cyber threats and security breaches.",
+                matchScore: 70
+            }
+        ];
+
+        const sampleJobs = [
+            {
+                id: 1,
+                title: "Junior Software Developer",
+                company: "TechSolutions Inc.",
+                location: "johannesburg",
+                type: "full-time",
+                salary: "R25,000 - R35,000",
+                matchScore: 92
+            },
+            {
+                id: 2,
+                title: "Data Analyst Intern",
+                company: "DataWorks",
+                location: "cape-town",
+                type: "internship",
+                salary: "R15,000 - R20,000",
+                matchScore: 85
+            },
+            {
+                id: 3,
+                title: "IT Support Specialist",
+                company: "TechSupport SA",
+                location: "pretoria",
+                type: "full-time",
+                salary: "R20,000 - R28,000",
+                matchScore: 78
+            },
+            {
+                id: 4,
+                title: "Cybersecurity Trainee",
+                company: "SecureNet",
+                location: "remote",
+                type: "part-time",
+                salary: "R18,000 - R25,000",
+                matchScore: 70
+            }
+        ];
+
+        const sampleMentors = [
+            {
+                id: 1,
+                name: "Sarah Johnson",
+                position: "Senior Software Engineer at TechCorp",
+                specialization: "Web Development, Python, Cloud Computing",
+                field: "tech"
+            },
+            {
+                id: 2,
+                name: "David Wilson",
+                position: "Data Scientist at DataWorks",
+                specialization: "Machine Learning, Data Analysis, SQL",
+                field: "tech"
+            },
+            {
+                id: 3,
+                name: "Lisa van der Merwe",
+                position: "IT Manager at FinanceCorp",
+                specialization: "Project Management, IT Infrastructure",
+                field: "tech"
+            }
+        ];
+
+        // DOM elements
+        const loginSection = document.getElementById('login');
+        const dashboardSection = document.getElementById('dashboard');
+        const academicSection = document.getElementById('academic');
+        const programsSection = document.getElementById('programs');
+        const careersSection = document.getElementById('careers');
+        const jobsSection = document.getElementById('jobs');
+        const skillsSection = document.getElementById('skills');
+        const mentorshipSection = document.getElementById('mentorship');
+        const applicationsSection = document.getElementById('applications');
+        const settingsSection = document.getElementById('settings');
+
+        // Initialize the application
+        function initApp() {
+            // Check if user is logged in
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    currentUser = user;
+                    loadUserData();
+                    showSection('dashboard');
+                } else {
+                    showSection('login');
+                }
+            });
+
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Load sample data for demonstration
+            loadSampleData();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    if (this.id === 'logout-btn') {
+                        logout();
+                        return;
+                    }
+                    
+                    // Remove active class from all links
+                    document.querySelectorAll('.sidebar-menu a').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show the selected content section
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                });
+            });
+
+            // Login/Register
+            document.getElementById('show-register').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('register-form').style.display = 'block';
+            });
+            
+            document.getElementById('show-login').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('register-form').style.display = 'none';
+            });
+            
+            document.getElementById('login-button').addEventListener('click', login);
+            document.getElementById('register-button').addEventListener('click', register);
+            
+            // Academic profile
+            document.getElementById('save-marks-btn').addEventListener('click', saveAcademicMarks);
+            
+            // Programs section
+            document.getElementById('refresh-matches-btn').addEventListener('click', refreshProgramMatches);
+            document.getElementById('apply-filters-btn').addEventListener('click', applyProgramFilters);
+            
+            // Careers section
+            document.getElementById('refresh-careers-btn').addEventListener('click', refreshCareerRecommendations);
+            document.getElementById('apply-career-filters-btn').addEventListener('click', applyCareerFilters);
+            
+            // Jobs section
+            document.getElementById('search-jobs-btn').addEventListener('click', searchJobs);
+            
+            // Mentorship section
+            document.getElementById('find-mentor-btn').addEventListener('click', findMentor);
+            
+            // Applications section
+            document.getElementById('filter-applications-btn').addEventListener('click', filterApplications);
+            
+            // Settings
+            document.getElementById('save-settings-btn').addEventListener('click', saveSettings);
+            document.getElementById('change-password-btn').addEventListener('click', changePassword);
+            
+            // Modal
+            document.querySelector('.close-modal').addEventListener('click', hideModal);
+            document.getElementById('cancel-application-btn').addEventListener('click', hideModal);
+            document.getElementById('submit-application-btn').addEventListener('click', submitApplication);
+            
+            // Notification bell
+            document.querySelector('.notification-bell').addEventListener('click', showNotifications);
+            
+            // Task completion
+            document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        this.parentElement.querySelector('.task-text').style.textDecoration = 'line-through';
+                    } else {
+                        this.parentElement.querySelector('.task-text').style.textDecoration = 'none';
+                    }
+                });
+            });
+        }
+
+        // Show a specific section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Load section-specific data
+            switch(sectionId) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'programs':
+                    loadPrograms();
+                    break;
+                case 'careers':
+                    loadCareers();
+                    break;
+                case 'jobs':
+                    loadJobs();
+                    break;
+                case 'mentorship':
+                    loadMentorship();
+                    break;
+                case 'applications':
+                    loadApplications();
+                    break;
+            }
+        }
+
+        // Login function
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                showToast('Please enter both email and password', 'error');
+                return;
+            }
+            
+            auth.signInWithEmailAndPassword(email, password)
+                .then(userCredential => {
+                    currentUser = userCredential.user;
+                    loadUserData();
+                    showSection('dashboard');
+                    showToast('Login successful!');
+                })
+                .catch(error => {
+                    showToast('Login failed: ' + error.message, 'error');
+                });
+        }
+
+        // Register function
+        function register() {
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const role = document.getElementById('register-role').value;
+            
+            if (!name || !email || !password) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+            
+            auth.createUserWithEmailAndPassword(email, password)
+                .then(userCredential => {
+                    currentUser = userCredential.user;
+                    
+                    // Save user data to Firestore
+                    return db.collection('users').doc(currentUser.uid).set({
+                        name: name,
+                        email: email,
+                        role: role,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                })
+                .then(() => {
+                    loadUserData();
+                    showSection('dashboard');
+                    showToast('Registration successful!');
+                })
+                .catch(error => {
+                    showToast('Registration failed: ' + error.message, 'error');
+                });
+        }
+
+        // Logout function
+        function logout() {
+            auth.signOut()
+                .then(() => {
+                    currentUser = null;
+                    userData = null;
+                    showSection('login');
+                    showToast('Logged out successfully');
+                })
+                .catch(error => {
+                    showToast('Logout failed: ' + error.message, 'error');
+                });
+        }
+
+        // Load user data from Firestore
+        function loadUserData() {
+            if (!currentUser) return;
+            
+            db.collection('users').doc(currentUser.uid).get()
+                .then(doc => {
+                    if (doc.exists) {
+                        userData = doc.data();
+                        
+                        // Update UI with user data
+                        document.getElementById('user-name').textContent = userData.name;
+                        document.getElementById('sidebar-user-name').textContent = userData.name;
+                        document.getElementById('welcome-user').textContent = `Welcome back, ${userData.name.split(' ')[0]}!`;
+                        
+                        document.getElementById('user-role').textContent = 
+                            userData.role === 'student' ? 'Grade 12 Student' : 
+                            userData.role === 'counselor' ? 'Counselor' : 'Administrator';
+                        
+                        document.getElementById('sidebar-user-role').textContent = 
+                            document.getElementById('user-role').textContent;
+                        
+                        // Load user-specific data
+                        if (userData.role === 'student') {
+                            loadAcademicData();
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading user data:', error);
+                });
+        }
+
+        // Load academic data
+        function loadAcademicData() {
+            if (!currentUser) return;
+            
+            db.collection('academicMarks').doc(currentUser.uid).get()
+                .then(doc => {
+                    if (doc.exists) {
+                        const marks = doc.data();
+                        
+                        // Update form fields
+                        if (marks.math) document.getElementById('subject-math').value = marks.math;
+                        if (marks.physics) document.getElementById('subject-physics').value = marks.physics;
+                        if (marks.english) document.getElementById('subject-english').value = marks.english;
+                        if (marks.life) document.getElementById('subject-life').value = marks.life;
+                        
+                        // Calculate and update APS
+                        calculateAPS(marks);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading academic data:', error);
+                });
+        }
+
+        // Save academic marks
+        function saveAcademicMarks() {
+            if (!currentUser) return;
+            
+            const marks = {
+                math: parseInt(document.getElementById('subject-math').value) || 0,
+                physics: parseInt(document.getElementById('subject-physics').value) || 0,
+                english: parseInt(document.getElementById('subject-english').value) || 0,
+                life: parseInt(document.getElementById('subject-life').value) || 0,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+            
+            const addSubject1 = document.getElementById('subject-add1').value;
+            const addSubject1Mark = parseInt(document.getElementById('subject-add1-mark').value) || 0;
+            if (addSubject1) {
+                marks[addSubject1] = addSubject1Mark;
+            }
+            
+            const addSubject2 = document.getElementById('subject-add2').value;
+            const addSubject2Mark = parseInt(document.getElementById('subject-add2-mark').value) || 0;
+            if (addSubject2) {
+                marks[addSubject2] = addSubject2Mark;
+            }
+            
+            db.collection('academicMarks').doc(currentUser.uid).set(marks, { merge: true })
+                .then(() => {
+                    calculateAPS(marks);
+                    showToast('Academic marks saved successfully!');
+                })
+                .catch(error => {
+                    showToast('Error saving marks: ' + error.message, 'error');
+                });
+        }
+
+        // Calculate APS score
+        function calculateAPS(marks) {
+            let aps = 0;
+            let total = 0;
+            let count = 0;
+            let strongestSubject = '';
+            let strongestScore = 0;
+            let weakestSubject = '';
+            let weakestScore = 100;
+            
+            for (const subject in marks) {
+                if (subject !== 'updatedAt') {
+                    const score = marks[subject];
+                    total += score;
+                    count++;
+                    
+                    // Calculate APS points (South African system)
+                    let points = 0;
+                    if (score >= 80) points = 7;
+                    else if (score >= 70) points = 6;
+                    else if (score >= 60) points = 5;
+                    else if (score >= 50) points = 4;
+                    else if (score >= 40) points = 3;
+                    else if (score >= 30) points = 2;
+                    else points = 1;
+                    
+                    aps += points;
+                    
+                    // Track strongest and weakest subjects
+                    if (score > strongestScore) {
+                        strongestScore = score;
+                        strongestSubject = subject;
+                    }
+                    if (score < weakestScore) {
+                        weakestScore = score;
+                        weakestSubject = subject;
+                    }
+                }
+            }
+            
+            const average = count > 0 ? Math.round(total / count) : 0;
+            
+            // Update UI
+            document.getElementById('aps-score').textContent = aps;
+            document.getElementById('user-aps').textContent = aps;
+            document.getElementById('average-mark').textContent = average + '%';
+            document.getElementById('strongest-subject').textContent = strongestSubject;
+            document.getElementById('improvement-area').textContent = weakestSubject;
+            
+            // Update user data
+            if (userData) {
+                userData.aps = aps;
+                userData.averageMark = average;
+            }
+            
+            return aps;
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            // Show loading state
+            document.getElementById('programs-loading').style.display = 'flex';
+            document.getElementById('programs-table').style.display = 'none';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Update programs list
+                const programsList = document.getElementById('programs-list');
+                programsList.innerHTML = '';
+                
+                samplePrograms.slice(0, 3).forEach(program => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${program.name}</td>
+                        <td>${program.university}</td>
+                        <td>${program.matchScore}%</td>
+                        <td><button class="action-btn view-btn" data-id="${program.id}">Apply</button></td>
+                    `;
+                    programsList.appendChild(row);
+                });
+                
+                // Hide loading, show table
+                document.getElementById('programs-loading').style.display = 'none';
+                document.getElementById('programs-table').style.display = 'table';
+                
+                // Add event listeners to apply buttons
+                document.querySelectorAll('#programs-list .view-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const programId = this.getAttribute('data-id');
+                        showApplicationModal(programId);
+                    });
+                });
+                
+                // Update counts
+                document.getElementById('programs-count').textContent = samplePrograms.length;
+                document.getElementById('careers-count').textContent = sampleCareers.length;
+                document.getElementById('applications-count').textContent = '5'; // Hardcoded for demo
+                
+            }, 1500);
+        }
+
+        // Load programs
+        function loadPrograms() {
+            // Show loading state
+            document.getElementById('programs-filter-loading').style.display = 'flex';
+            document.getElementById('programs-results').innerHTML = '';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                renderPrograms(samplePrograms);
+                
+                // Hide loading
+                document.getElementById('programs-filter-loading').style.display = 'none';
+            }, 1500);
+        }
+
+        // Render programs
+        function renderPrograms(programs) {
+            const container = document.getElementById('programs-results');
+            container.innerHTML = '';
+            
+            programs.forEach(program => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.innerHTML = `
+                    <div class="resource-image">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>${program.name}</h3>
+                        <p>${program.university} | APS Requirement: ${program.APSRequirement}</p>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Match Score</span>
+                                <span class="skill-level">${program.matchScore}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${program.matchScore}%; background-color: ${program.matchScore >= 80 ? 'var(--success)' : program.matchScore >= 70 ? 'var(--warning)' : 'var(--danger)'};"></div>
+                            </div>
+                        </div>
+                        <div class="action-buttons" style="margin-top: 15px;">
+                            <button class="action-btn view-btn" data-id="${program.id}">Details</button>
+                            <button class="action-btn apply-btn" data-id="${program.id}">Apply Now</button>
+                            <button class="action-btn save-btn" data-id="${program.id}">Save</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Add event listeners to apply buttons
+            document.querySelectorAll('#programs-results .apply-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const programId = this.getAttribute('data-id');
+                    showApplicationModal(programId);
+                });
+            });
+        }
+
+        // Refresh program matches
+        function refreshProgramMatches() {
+            showToast('Refreshing program matches...');
+            
+            // Show loading
+            document.getElementById('programs-filter-loading').style.display = 'flex';
+            document.getElementById('programs-results').innerHTML = '';
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                // In a real app, this would call an AI API to get new recommendations
+                renderPrograms(samplePrograms);
+                
+                // Hide loading
+                document.getElementById('programs-filter-loading').style.display = 'none';
+                
+                showToast('Program matches updated successfully!');
+            }, 2000);
+        }
+
+        // Apply program filters
+        function applyProgramFilters() {
+            const field = document.getElementById('program-field').value;
+            const location = document.getElementById('program-location').value;
+            const minScore = parseInt(document.getElementById('program-score').value);
+            
+            // Show loading
+            document.getElementById('programs-filter-loading').style.display = 'flex';
+            document.getElementById('programs-results').innerHTML = '';
+            
+            // Simulate API call
+            setTimeout(() => {
+                let filteredPrograms = samplePrograms;
+                
+                if (field) {
+                    filteredPrograms = filteredPrograms.filter(p => p.field === field);
+                }
+                
+                if (location) {
+                    filteredPrograms = filteredPrograms.filter(p => p.location === location);
+                }
+                
+                filteredPrograms = filteredPrograms.filter(p => p.matchScore >= minScore);
+                
+                renderPrograms(filteredPrograms);
+                
+                // Hide loading
+                document.getElementById('programs-filter-loading').style.display = 'none';
+                
+                showToast(`Found ${filteredPrograms.length} programs matching your criteria`);
+            }, 1000);
+        }
+
+        // Load careers
+        function loadCareers() {
+            // Show loading state
+            document.getElementById('careers-loading').style.display = 'flex';
+            document.getElementById('careers-results').innerHTML = '';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                renderCareers(sampleCareers);
+                
+                // Hide loading
+                document.getElementById('careers-loading').style.display = 'none';
+            }, 1500);
+        }
+
+        // Render careers
+        function renderCareers(careers) {
+            const container = document.getElementById('careers-results');
+            container.innerHTML = '';
+            
+            careers.forEach(career => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.innerHTML = `
+                    <div class="resource-image">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>${career.title}</h3>
+                        <p>Average Salary: R${career.salary.toLocaleString()}/month | Growth: ${career.growth}</p>
+                        <p>${career.description}</p>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Match Score</span>
+                                <span class="skill-level">${career.matchScore}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${career.matchScore}%; background-color: ${career.matchScore >= 80 ? 'var(--success)' : career.matchScore >= 70 ? 'var(--warning)' : 'var(--danger)'};"></div>
+                            </div>
+                        </div>
+                        <div class="action-buttons" style="margin-top: 15px;">
+                            <button class="action-btn view-btn" data-id="${career.id}">Details</button>
+                            <button class="action-btn save-btn" data-id="${career.id}">Save</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Refresh career recommendations
+        function refreshCareerRecommendations() {
+            showToast('Refreshing career recommendations...');
+            
+            // Show loading
+            document.getElementById('careers-loading').style.display = 'flex';
+            document.getElementById('careers-results').innerHTML = '';
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                // In a real app, this would call an AI API to get new recommendations
+                renderCareers(sampleCareers);
+                
+                // Hide loading
+                document.getElementById('careers-loading').style.display = 'none';
+                
+                showToast('Career recommendations updated successfully!');
+            }, 2000);
+        }
+
+        // Apply career filters
+        function applyCareerFilters() {
+            const field = document.getElementById('career-field').value;
+            const minSalary = parseInt(document.getElementById('career-salary').value);
+            const growth = document.getElementById('career-growth').value;
+            
+            // Show loading
+            document.getElementById('careers-loading').style.display = 'flex';
+            document.getElementById('careers-results').innerHTML = '';
+            
+            // Simulate API call
+            setTimeout(() => {
+                let filteredCareers = sampleCareers;
+                
+                if (field) {
+                    filteredCareers = filteredCareers.filter(c => c.field === field);
+                }
+                
+                filteredCareers = filteredCareers.filter(c => c.salary >= minSalary);
+                
+                if (growth) {
+                    filteredCareers = filteredCareers.filter(c => c.growth === growth);
+                }
+                
+                renderCareers(filteredCareers);
+                
+                // Hide loading
+                document.getElementById('careers-loading').style.display = 'none';
+                
+                showToast(`Found ${filteredCareers.length} careers matching your criteria`);
+            }, 1000);
+        }
+
+        // Load jobs
+        function loadJobs() {
+            // Show loading state
+            document.getElementById('jobs-loading').style.display = 'flex';
+            document.getElementById('jobs-results').innerHTML = '';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                renderJobs(sampleJobs);
+                
+                // Hide loading
+                document.getElementById('jobs-loading').style.display = 'none';
+            }, 1500);
+        }
+
+        // Render jobs
+        function renderJobs(jobs) {
+            const container = document.getElementById('jobs-results');
+            container.innerHTML = '';
+            
+            jobs.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.innerHTML = `
+                    <div class="resource-image">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>${job.title}</h3>
+                        <p>${job.company} | ${formatJobLocation(job.location)} | ${formatJobType(job.type)}</p>
+                        <p>${job.salary} per month</p>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Match Score</span>
+                                <span class="skill-level">${job.matchScore}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${job.matchScore}%; background-color: ${job.matchScore >= 80 ? 'var(--success)' : job.matchScore >= 70 ? 'var(--warning)' : 'var(--danger)'};"></div>
+                            </div>
+                        </div>
+                        <div class="action-buttons" style="margin-top: 15px;">
+                            <button class="action-btn view-btn" data-id="${job.id}">Details</button>
+                            <button class="action-btn apply-btn" data-id="${job.id}">Apply Now</button>
+                            <button class="action-btn save-btn" data-id="${job.id}">Save</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Add event listeners to apply buttons
+            document.querySelectorAll('#jobs-results .apply-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const jobId = this.getAttribute('data-id');
+                    showApplicationModal(jobId, 'job');
+                });
+            });
+        }
+
+        // Format job location
+        function formatJobLocation(location) {
+            const locations = {
+                'johannesburg': 'Johannesburg',
+                'pretoria': 'Pretoria',
+                'cape-town': 'Cape Town',
+                'durban': 'Durban',
+                'remote': 'Remote'
+            };
+            return locations[location] || location;
+        }
+
+        // Format job type
+        function formatJobType(type) {
+            const types = {
+                'full-time': 'Full-time',
+                'part-time': 'Part-time',
+                'internship': 'Internship',
+                'remote': 'Remote'
+            };
+            return types[type] || type;
+        }
+
+        // Search jobs
+        function searchJobs() {
+            const title = document.getElementById('job-title').value.toLowerCase();
+            const location = document.getElementById('job-location').value;
+            const type = document.getElementById('job-type').value;
+            
+            // Show loading
+            document.getElementById('jobs-loading').style.display = 'flex';
+            document.getElementById('jobs-results').innerHTML = '';
+            
+            // Simulate API call
+            setTimeout(() => {
+                let filteredJobs = sampleJobs;
+                
+                if (title) {
+                    filteredJobs = filteredJobs.filter(j => j.title.toLowerCase().includes(title));
+                }
+                
+                if (location) {
+                    filteredJobs = filteredJobs.filter(j => j.location === location);
+                }
+                
+                if (type) {
+                    filteredJobs = filteredJobs.filter(j => j.type === type);
+                }
+                
+                renderJobs(filteredJobs);
+                
+                // Hide loading
+                document.getElementById('jobs-loading').style.display = 'none';
+                
+                showToast(`Found ${filteredJobs.length} jobs matching your criteria`);
+            }, 1000);
+        }
+
+        // Load mentorship data
+        function loadMentorship() {
+            // Show loading state
+            document.getElementById('mentors-loading').style.display = 'flex';
+            document.getElementById('mentors-results').innerHTML = '';
+            document.getElementById('mentorship-requests-loading').style.display = 'flex';
+            document.getElementById('mentorship-requests-table').style.display = 'none';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                renderMentors(sampleMentors);
+                
+                // Hide loading
+                document.getElementById('mentors-loading').style.display = 'none';
+                document.getElementById('mentorship-requests-loading').style.display = 'none';
+                document.getElementById('mentorship-requests-table').style.display = 'table';
+                
+                // Load mentorship requests (empty for demo)
+                document.getElementById('mentorship-requests-list').innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center;">No mentorship requests yet</td>
+                    </tr>
+                `;
+            }, 1500);
+        }
+
+        // Render mentors
+        function renderMentors(mentors) {
+            const container = document.getElementById('mentors-results');
+            container.innerHTML = '';
+            
+            mentors.forEach(mentor => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.innerHTML = `
+                    <div class="resource-image">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="resource-content">
+                        <h3>${mentor.name}</h3>
+                        <p>${mentor.position}</p>
+                        <p>Specializes: ${mentor.specialization}</p>
+                        <div class="action-buttons" style="margin-top: 15px;">
+                            <button class="action-btn view-btn" data-id="${mentor.id}">View Profile</button>
+                            <button class="action-btn apply-btn" data-id="${mentor.id}">Connect</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Add event listeners to connect buttons
+            document.querySelectorAll('#mentors-results .apply-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const mentorId = this.getAttribute('data-id');
+                    requestMentorship(mentorId);
+                });
+            });
+        }
+
+        // Request mentorship
+        function requestMentorship(mentorId) {
+            const mentor = sampleMentors.find(m => m.id == mentorId);
+            if (!mentor) return;
+            
+            showToast(`Sending mentorship request to ${mentor.name}...`);
+            
+            // Simulate API call
+            setTimeout(() => {
+                showToast(`Mentorship request sent to ${mentor.name}! They will respond soon.`);
+            }, 1500);
+        }
+
+        // Find mentor
+        function findMentor() {
+            showToast('Searching for mentors in your field...');
+            
+            // Show loading
+            document.getElementById('mentors-loading').style.display = 'flex';
+            document.getElementById('mentors-results').innerHTML = '';
+            
+            // Simulate API call
+            setTimeout(() => {
+                renderMentors(sampleMentors);
+                
+                // Hide loading
+                document.getElementById('mentors-loading').style.display = 'none';
+                
+                showToast('Found 3 mentors matching your interests');
+            }, 2000);
+        }
+
+        // Load applications
+        function loadApplications() {
+            // Show loading state
+            document.getElementById('applications-loading').style.display = 'flex';
+            document.getElementById('applications-table').style.display = 'none';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // For demo purposes, we'll show empty applications
+                document.getElementById('applications-list').innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center;">No applications yet</td>
+                    </tr>
+                `;
+                
+                // Hide loading, show table
+                document.getElementById('applications-loading').style.display = 'none';
+                document.getElementById('applications-table').style.display = 'table';
+            }, 1500);
+        }
+
+        // Filter applications
+        function filterApplications() {
+            const status = document.getElementById('application-status').value;
+            const type = document.getElementById('application-type').value;
+            
+            showToast('Filtering applications...');
+            
+            // Show loading
+            document.getElementById('applications-loading').style.display = 'flex';
+            document.getElementById('applications-table').style.display = 'none';
+            
+            // Simulate API call
+            setTimeout(() => {
+                // For demo, we'll just show the empty state again
+                document.getElementById('applications-list').innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center;">No applications yet</td>
+                    </tr>
+                `;
+                
+                // Hide loading, show table
+                document.getElementById('applications-loading').style.display = 'none';
+                document.getElementById('applications-table').style.display = 'table';
+                
+                showToast('Applications filtered');
+            }, 1000);
+        }
+
+        // Show application modal
+        function showApplicationModal(id, type = 'program') {
+            let item;
+            if (type === 'program') {
+                item = samplePrograms.find(p => p.id == id);
+                document.getElementById('application-modal-title').textContent = `Apply to ${item.name}`;
+            } else {
+                item = sampleJobs.find(j => j.id == id);
+                document.getElementById('application-modal-title').textContent = `Apply for ${item.title}`;
+            }
+            
+            if (!item) return;
+            
+            // Show modal
+            document.getElementById('application-modal').style.display = 'flex';
+        }
+
+        // Hide modal
+        function hideModal() {
+            document.getElementById('application-modal').style.display = 'none';
+        }
+
+        // Submit application
+        function submitApplication() {
+            const fullname = document.getElementById('application-fullname').value;
+            const idNumber = document.getElementById('application-id').value;
+            const address = document.getElementById('application-address').value;
+            const motivation = document.getElementById('application-motivation').value;
+            
+            if (!fullname || !idNumber || !address || !motivation) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            showToast('Submitting your application...');
+            
+            // Simulate API call
+            setTimeout(() => {
+                hideModal();
+                showToast('Application submitted successfully!');
+            }, 2000);
+        }
+
+        // Save settings
+        function saveSettings() {
+            const name = document.getElementById('settings-name').value;
+            const phone = document.getElementById('settings-phone').value;
+            const language = document.getElementById('settings-language').value;
+            
+            if (!name) {
+                showToast('Please enter your name', 'error');
+                return;
+            }
+            
+            showToast('Saving settings...');
+            
+            // Simulate API call
+            setTimeout(() => {
+                if (userData) {
+                    userData.name = name;
+                    userData.phone = phone;
+                    userData.language = language;
+                    
+                    // Update UI
+                    document.getElementById('user-name').textContent = name;
+                    document.getElementById('sidebar-user-name').textContent = name;
+                    document.getElementById('welcome-user').textContent = `Welcome back, ${name.split(' ')[0]}!`;
+                }
+                
+                showToast('Settings saved successfully!');
+            }, 1000);
+        }
+
+        // Change password
+        function changePassword() {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showToast('Please fill in all password fields', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+            
+            showToast('Changing password...');
+            
+            // In a real app, we would call Firebase Auth to update the password
+            setTimeout(() => {
+                // Clear password fields
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+                
+                showToast('Password changed successfully!');
+            }, 1500);
+        }
+
+        // Show notifications
+        function showNotifications() {
+            alert('You have 3 unread notifications:\n- New program recommendation\n- Application status update\n- Message from your mentor');
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast';
+            
+            if (type === 'error') {
+                toast.classList.add('error');
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Load sample data for demonstration
+        function loadSampleData() {
+            // This function would be replaced with actual API calls in a real application
+            console.log('Loading sample data for demonstration...');
+        }
+
+        // Initialize the application when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
